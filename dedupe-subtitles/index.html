@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remove Duplicate Lines from Subtitles — Free Online Tool | Transcript Cleaner</title>
+<meta name="description" content="Free tool to remove duplicate lines from subtitles and transcripts. Paste YouTube transcripts, SRT/VTT cues or auto-caption text and strip repeated lines instantly. 100% in your browser — nothing is uploaded.">
+<meta name="keywords" content="remove duplicate lines from subtitles, subtitle deduplication, remove duplicate caption lines, youtube transcript duplicate lines, remove repeated subtitle lines, dedupe subtitles">
+<meta property="og:title" content="Remove Duplicate Lines from Subtitles — Free & Private">
+<meta property="og:description" content="Paste messy subtitles, remove duplicate lines, copy or download. 100% browser-based, nothing uploaded.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://chenshican-ship-it.github.io/transcript-cleaner/dedupe-subtitles/">
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --border:#2a2f3f;
+    --text:#e8eaf0; --muted:#9aa1b5; --accent:#5b8cff; --accent2:#7c5bff;
+    --green:#3ecf8e; --red:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  .navlinks{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:.88rem;padding-top:4px}
+  .navlinks a{color:var(--accent);text-decoration:none}
+  .navlinks a:hover{text-decoration:underline}
+  header{text-align:center;padding:28px 0 8px}
+  header h1{font-size:2rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:6px;font-size:.98rem;max-width:780px;margin-left:auto;margin-right:auto}
+  .badge{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid var(--green);color:var(--green);border-radius:999px;font-size:.78rem;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
+  textarea{width:100%;min-height:340px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:12px;font-family:Consolas,Menlo,monospace;font-size:.86rem;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .options{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--text);cursor:pointer;user-select:none}
+  .opt input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  button{border:none;border-radius:8px;padding:11px 20px;font-size:.92rem;font-weight:600;cursor:pointer;transition:filter .15s}
+  button:hover{filter:brightness(1.12)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+  .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .btn-green{background:var(--green);color:#08281a}
+  .saved{margin-top:14px;padding:9px 14px;border:1px solid var(--green);border-radius:8px;color:var(--green);background:rgba(62,207,142,.08);font-size:.9rem;font-weight:600}
+  .saved.info{border-color:var(--accent);color:var(--accent);background:rgba(91,140,255,.08)}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .stat b{display:block;font-size:1.15rem;color:var(--accent)}
+  .stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#08281a;padding:10px 22px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  .faq{margin-top:26px}
+  .faq details{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:10px;background:var(--panel2)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:.95rem}
+  .faq details p{color:var(--muted);font-size:.92rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="navlinks" aria-label="Site navigation">
+    <a href="../">← Back to Transcript Cleaner</a>
+    <a href="../blog/duplicate-subtitle-lines.html">Read the full guide: how to remove duplicate lines from subtitles →</a>
+  </nav>
+
+  <header>
+    <h1>Remove Duplicate Lines from Subtitles</h1>
+    <p>Paste messy subtitle or transcript text — YouTube rolling captions, SRT/VTT exports, or auto-generated captions — and remove duplicate lines instantly. Free, private, and nothing is uploaded.</p>
+    <span class="badge">🔒 100% private — everything runs in your browser, nothing is uploaded</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Paste your subtitles</h2>
+      <textarea id="input" placeholder="Paste subtitle or transcript text with duplicate lines…
+
+Works with:
+• YouTube “Show transcript” copies (with or without 0:00 timestamps)
+• SRT / WebVTT blocks with cue numbers and timecodes
+• Plain caption text with repeated lines"></textarea>
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="optTimestamps"> Also remove timestamps</label>
+        <label class="opt"><input type="checkbox" id="optParagraphs"> Merge into paragraphs</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn-primary" id="btnDedupe">✨ Dedupe</button>
+        <button class="btn-ghost" id="btnSample">Load sample</button>
+        <button class="btn-ghost" id="btnClear">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Deduped result</h2>
+      <textarea id="output" readonly placeholder="Deduped text appears here…"></textarea>
+      <div class="saved" id="savedBanner" hidden></div>
+      <div class="stats">
+        <div class="stat"><b id="stIn">0</b><span>lines in</span></div>
+        <div class="stat"><b id="stKept">0</b><span>lines kept</span></div>
+        <div class="stat"><b id="stRemoved">0</b><span>lines removed</span></div>
+        <div class="stat"><b id="stWB">0</b><span>words before</span></div>
+        <div class="stat"><b id="stWA">0</b><span>words after</span></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-green" id="btnCopy">📋 Copy result</button>
+        <button class="btn-ghost" id="btnDownload">⬇ Download .txt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Why do subtitles and transcripts contain duplicate lines?</summary>
+      <p>It is usually not a bug in your file. YouTube’s rolling captions re-render a line as it advances, so the same fragment can appear several times in a row. Auto-generated captions often repeat a cue when the speaker pauses or repeats themselves, and some subtitle editors and Whisper exports emit consecutive identical cues. Copying a transcript with timestamps turned on frequently duplicates the last visible line, too.</p>
+    </details>
+    <details>
+      <summary>Is removing only consecutive duplicates safe?</summary>
+      <p>Yes — and that is deliberate. This tool only drops a line when it immediately repeats the previous kept line, ignoring case and punctuation. Repeats that are not adjacent — choruses, refrains, intentional emphasis — are left untouched, so real content is never eaten. The honest trade-off: duplicates that are separated by other lines are not removed, because guessing those wrong would risk deleting something you wanted to keep.</p>
+    </details>
+    <details>
+      <summary>Does it work with SRT/VTT files, or only YouTube transcripts?</summary>
+      <p>Both. Plain pasted transcript lines, YouTube “Show transcript” copies with 0:00 timestamps, and SRT/VTT blocks with cue numbers and timecodes all work. Duplicate detection compares the text of each line, so two cues with different timecodes but the same words still collapse into one. Tick “Also remove timestamps” if you want the final text without cue numbers or timecodes; leave it off to keep them.</p>
+    </details>
+    <details>
+      <summary>Is my text private? Does it work offline?</summary>
+      <p>Yes to both. The whole tool is a single HTML file that makes no network requests: your text never leaves your browser tab. Nothing is stored, logged, or sent anywhere. Once the page has loaded, it keeps working even if you lose your internet connection.</p>
+    </details>
+  </div>
+
+  <footer>
+    Free forever · No signup · No tracking · No data leaves your device
+  </footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const input = $('input'), output = $('output');
+
+  // ---------- helpers (same proven logic as the main Transcript Cleaner app) ----------
+  function isSrtLine(l){ return /^\s*\d{1,2}:\d{2}(:\d{2})?[,.]\d{1,3}\s*-->/.test(l); }
+  function normKey(t){ return t.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  function countWords(t){ return (t.match(/\S+/g) || []).length; }
+
+  // Classify a line: structural marker (VTT header, SRT timecode, SRT cue number)
+  // or content, with any leading YouTube-style timestamp split off.
+  function lineInfo(line){
+    if(/^\s*WEBVTT/.test(line) || /^\s*(Kind|Language):/i.test(line)) return {marker:true, text:line.trim()};
+    if(isSrtLine(line)) return {marker:true, text:line.trim()};
+    if(/^\s*\d+\s*$/.test(line)) return {marker:true, text:line.trim()};
+    const m = line.match(/^\s*(?:(\d{1,2}:\d{2}(?::\d{2})?)\s*)?(.*)$/);
+    if(m && m[1]) return {marker:false, ts:m[1], text:m[2]};
+    return {marker:false, ts:'', text:line};
+  }
+
+  function mergeParagraphs(lines){
+    const paras = [];
+    let cur = [];
+    for(const l of lines){
+      cur.push(l);
+      const joined = cur.join(' ');
+      if(joined.length > 420 || /[.!?"]$/.test(l) && joined.length > 180){
+        paras.push(cur.join(' ')); cur = [];
+      }
+    }
+    if(cur.length) paras.push(cur.join(' '));
+    return paras.join('\n\n');
+  }
+
+  // ---------- core: dedupe consecutive duplicate lines ----------
+  function dedupe(){
+    const raw = input.value;
+    if(!raw.trim()){ toast('Paste some subtitle or transcript text first!'); return; }
+    const optTs = $('optTimestamps').checked;
+    const optPara = $('optParagraphs').checked;
+
+    const lines = raw.split(/\r?\n/);
+    const wordsBefore = countWords(raw);
+    const linesIn = lines.filter(l => l.trim()).length;
+
+    const out = [];
+    let lastKey = null;
+    let dupRemoved = 0;
+    for(const line of lines){
+      if(!line.trim()) continue;                        // drop empty / whitespace-only lines
+      const info = lineInfo(line);
+      if(info.marker){
+        if(optTs) continue;                             // “remove timestamps” also drops cue numbers & timecodes
+        out.push(info.text);                            // keep as-is; markers never join the dedupe chain
+        continue;
+      }
+      const t = info.text.replace(/\s{2,}/g, ' ').trim();
+      if(!t){
+        if(!optTs && info.ts) out.push(info.ts);        // lone timestamp line, kept when timestamps stay
+        continue;
+      }
+      const k = normKey(t);
+      if(k && k === lastKey){ dupRemoved++; continue; } // consecutive duplicate → drop
+      lastKey = k;
+      out.push(optTs ? t : (info.ts ? info.ts + '  ' + t : t));
+    }
+
+    let text = optPara ? mergeParagraphs(out) : out.join('\n');
+    text = text.replace(/^\n+|\n+$/g, '');
+    output.value = text;
+
+    const kept = out.length;
+    const wordsAfter = countWords(text);
+    $('stIn').textContent = linesIn.toLocaleString();
+    $('stKept').textContent = kept.toLocaleString();
+    $('stRemoved').textContent = (linesIn - kept).toLocaleString();
+    $('stWB').textContent = wordsBefore.toLocaleString();
+    $('stWA').textContent = wordsAfter.toLocaleString();
+
+    const banner = $('savedBanner');
+    banner.hidden = false;
+    if(dupRemoved > 0){
+      banner.classList.remove('info');
+      banner.innerHTML = '🎉 You removed <b>' + dupRemoved + '</b> duplicate line' + (dupRemoved === 1 ? '' : 's') + '!';
+    } else {
+      banner.classList.add('info');
+      banner.textContent = 'No duplicate lines found — your text is already clean.';
+    }
+  }
+
+  // ---------- UI ----------
+  function toast(msg){
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'), 1600);
+  }
+
+  $('btnDedupe').addEventListener('click', dedupe);
+  input.addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey) && e.key==='Enter') dedupe(); });
+
+  $('btnCopy').addEventListener('click', ()=>{
+    if(!output.value){ toast('Nothing to copy yet'); return; }
+    navigator.clipboard.writeText(output.value).then(()=>toast('Copied!')).catch(()=>{
+      output.select(); document.execCommand('copy'); toast('Copied!');
+    });
+  });
+
+  $('btnDownload').addEventListener('click', ()=>{
+    if(!output.value){ toast('Nothing to download yet'); return; }
+    const blob = new Blob([output.value], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'deduped-subtitles.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $('btnClear').addEventListener('click', ()=>{
+    input.value = ''; output.value = '';
+    ['stIn','stKept','stRemoved','stWB','stWA'].forEach(id=>$(id).textContent='0');
+    $('savedBanner').hidden = true;
+    input.focus();
+  });
+
+  $('btnSample').addEventListener('click', ()=>{
+    input.value =
+`0:02  hey guys, welcome back
+0:04  hey guys, welcome back
+0:07  so I was
+0:09  so I was
+0:11  so I was walking to the store
+0:14  when I realized I'd left my phone at home
+0:18  at home
+0:21  So thanks for watching.
+0:24  so thanks for watching.
+
+1
+00:00:26,000 --> 00:00:28,500
+link in the description
+
+2
+00:00:28,500 --> 00:00:31,000
+link in the description
+
+3
+00:00:31,000 --> 00:00:34,000
+see you in the next one`;
+    toast('Sample loaded — hit “Dedupe”');
+  });
+})();
+</script>
+</body>
+</html>
