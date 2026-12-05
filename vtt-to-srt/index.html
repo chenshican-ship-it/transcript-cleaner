@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTT to SRT Converter — Free, No Upload | Transcript Cleaner</title>
+<meta name="description" content="Convert VTT to SRT free — paste or drop a .vtt file, get clean numbered SRT instantly. Runs in your browser: no upload, no signup, nothing leaves your device.">
+<meta name="keywords" content="vtt to srt, vtt to srt converter, convert webvtt to srt, srt converter online free, vtt converter no upload">
+<meta property="og:title" content="VTT to SRT Converter — Free & Private">
+<meta property="og:description" content="Paste or drop a WebVTT file, get clean SRT subtitles. 100% browser-based, nothing uploaded.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://chenshican-ship-it.github.io/transcript-cleaner/vtt-to-srt/">
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --border:#2a2f3f;
+    --text:#e8eaf0; --muted:#9aa1b5; --accent:#5b8cff; --accent2:#7c5bff;
+    --green:#3ecf8e; --red:#ff6b6b; --amber:#f0b454;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  .navlinks{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:.88rem;padding-top:4px}
+  .navlinks a{color:var(--accent);text-decoration:none}
+  .navlinks a:hover{text-decoration:underline}
+  header{text-align:center;padding:28px 0 8px}
+  header h1{font-size:2rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:6px;font-size:.98rem;max-width:780px;margin-left:auto;margin-right:auto}
+  .badge{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid var(--green);color:var(--green);border-radius:999px;font-size:.78rem;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
+  textarea{width:100%;min-height:340px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:12px;font-family:Consolas,Menlo,monospace;font-size:.86rem;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  textarea.dragover{border-color:var(--accent);background:rgba(91,140,255,.07)}
+  .hint{margin-top:8px;font-size:.8rem;color:var(--muted)}
+  .options{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--text);cursor:pointer;user-select:none}
+  .opt input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  button{border:none;border-radius:8px;padding:11px 20px;font-size:.92rem;font-weight:600;cursor:pointer;transition:filter .15s}
+  button:hover{filter:brightness(1.12)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+  .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .btn-green{background:var(--green);color:#08281a}
+  .saved{margin-top:14px;padding:9px 14px;border:1px solid var(--green);border-radius:8px;color:var(--green);background:rgba(62,207,142,.08);font-size:.9rem;font-weight:600}
+  .saved.info{border-color:var(--accent);color:var(--accent);background:rgba(91,140,255,.08)}
+  .saved.bad{border-color:var(--red);color:var(--red);background:rgba(255,107,107,.08)}
+  .warnbox{margin-top:14px;padding:9px 14px;border:1px solid var(--amber);border-radius:8px;color:var(--amber);background:rgba(240,180,84,.07);font-size:.88rem}
+  .warnbox ul{margin:4px 0 0 18px}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .stat b{display:block;font-size:1.15rem;color:var(--accent)}
+  .stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#08281a;padding:10px 22px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  .faq{margin-top:26px}
+  .faq details{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:10px;background:var(--panel2)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:.95rem}
+  .faq details p{color:var(--muted);font-size:.92rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="navlinks" aria-label="Site navigation">
+    <a href="../">← Back to Transcript Cleaner</a>
+    <a href="../blog/">More free transcript tools →</a>
+  </nav>
+
+  <header>
+    <h1>VTT to SRT Converter</h1>
+    <p>Paste or drag in a WebVTT file and get clean, player-ready SRT subtitles. Free, no upload — the whole conversion runs in your browser.</p>
+    <span class="badge">🔒 100% private — everything runs in your browser, nothing is uploaded</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Your WebVTT in</h2>
+      <textarea id="input" placeholder="Paste WebVTT here…
+
+Works with:
+• YouTube, Whisper, Zoom and Teams exports
+• Files with WEBVTT headers, NOTE/STYLE blocks, cue IDs
+• Timecodes like 00:00:26.000 or 00:26.000
+• Inline tags: <v Speaker>, <i>, <b>, <c.class>…"></textarea>
+      <p class="hint">…or drag &amp; drop a .vtt file onto the box — it is read locally and never leaves your device.</p>
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="optStripTags" checked> Strip inline tags like &lt;v Speaker&gt;</label>
+        <label class="opt"><input type="checkbox" id="optDedupe"> Remove duplicate consecutive cues</label>
+        <label class="opt"><input type="checkbox" id="optKeepIds"> Keep cue identifiers</label>
+      </div>
+      <div class="btnrow">
+        <button class="btn-primary" id="btnConvert">✨ Convert</button>
+        <button class="btn-ghost" id="btnSample">Load sample</button>
+        <button class="btn-ghost" id="btnClear">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Your SRT out</h2>
+      <textarea id="output" readonly placeholder="Converted SRT appears here…"></textarea>
+      <div class="saved info" id="infoBanner" hidden></div>
+      <div class="saved" id="validateBanner" hidden></div>
+      <div class="warnbox" id="warnBox" hidden><b>⚠ Warnings</b><ul id="warnList"></ul></div>
+      <div class="stats">
+        <div class="stat"><b id="stIn">0</b><span>cues in</span></div>
+        <div class="stat"><b id="stOut">0</b><span>cues converted</span></div>
+        <div class="stat"><b id="stWarn">0</b><span>warnings</span></div>
+        <div class="stat"><b id="stChars">0</b><span>characters</span></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-green" id="btnCopy">📋 Copy .srt</button>
+        <button class="btn-ghost" id="btnDownload">⬇ Download .srt</button>
+        <button class="btn-ghost" id="btnConvertDownload">⚡ Convert &amp; download</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>What is the difference between VTT and SRT?</summary>
+      <p>Both are timed-text subtitle formats, but WebVTT is the newer web standard and SRT (SubRip) is the older, simpler one. VTT is what HTML5 video tracks, YouTube and most modern tools (Whisper, Zoom, Teams) use; SRT is what most video players, editors and legacy pipelines expect. Technically: VTT puts a dot before milliseconds (00:00:26.000) where SRT uses a comma (00:00:26,000), and VTT supports extras SRT doesn’t — cue identifiers, inline tags like &lt;v Speaker&gt;, positioning settings, and NOTE/STYLE blocks. This tool strips those extras so the result is plain, valid SRT.</p>
+    </details>
+    <details>
+      <summary>Why convert VTT to SRT?</summary>
+      <p>Because of compatibility. SRT is accepted by almost every media player, video editor and captioning pipeline, while some of them reject VTT outright. If you downloaded captions from a web video, exported subtitles from Whisper, or recorded a meeting that produced a .vtt file, converting once gives you a subtitle file that works everywhere.</p>
+    </details>
+    <details>
+      <summary>Is it safe? Does my subtitle file get uploaded anywhere?</summary>
+      <p>No — nothing is uploaded, ever. The entire tool is a single HTML page with inline JavaScript and zero external resources; parsing happens in your browser’s memory. Drag-and-drop uses the FileReader API, which also reads the file locally. You can audit it yourself: view the page source, or open your browser’s network tab and watch it stay empty while you convert.</p>
+    </details>
+    <details>
+      <summary>Does it work offline?</summary>
+      <p>Yes, after the initial page load. There are no external scripts, fonts or stylesheets, so the converter keeps working with no internet connection — you can even save the HTML file and open it from your disk. Your subtitles never need a server, so there is also no queue, no file-size limit and no waiting.</p>
+    </details>
+  </div>
+
+  <footer>
+    Free forever · No signup · No tracking · No data leaves your device
+  </footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const input = $('input'), output = $('output');
+
+  // ---------- timestamps ----------
+  // Timecode: [HH:]MM:SS with optional .mmm / ,mmm milliseconds.
+  // VTT uses dots, SRT uses commas — we accept both, always output commas.
+  function parseTs(str){
+    const m = str.match(/^(?:(\d{1,3}):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?$/);
+    if(!m) return null;
+    const h = m[1] ? +m[1] : 0;
+    const ms = +((m[4] || '0').padEnd(3, '0'));
+    return ((h * 60 + +m[2]) * 60 + +m[3]) * 1000 + ms;
+  }
+
+  // Always SRT style: HH:MM:SS,mmm with zero-padded hours.
+  function fmtTs(ms){
+    const p = (v, w) => String(v).padStart(w, '0');
+    return p(Math.floor(ms / 3600000), 2) + ':' +
+           p(Math.floor(ms / 60000) % 60, 2) + ':' +
+           p(Math.floor(ms / 1000) % 60, 2) + ',' +
+           p(ms % 1000, 3);
+  }
+
+  // Timing line: "start --> end", optionally followed by cue settings
+  // (line:, align:, position:, vertical:, size: …) which we always drop.
+  function matchTiming(line){
+    const parts = line.split('-->');
+    if(parts.length !== 2) return null;
+    const start = parseTs(parts[0].trim());
+    const endToken = parts[1].trim().split(/\s+/)[0];
+    const end = parseTs(endToken);
+    if(start === null || end === null) return null;
+    return { start: start, end: end };
+  }
+  function isTimingLine(line){ return matchTiming(line) !== null; }
+
+  // ---------- inline cue tags ----------
+  // Removes <v Name>, </v>, <c.class>, <i>, <b>, <u>, <ruby>, <rt>,
+  // <lang> and inline timing tags like <00:00:01.000>.
+  function stripTags(t){
+    return t.replace(/<\/?[a-zA-Z0-9][^<>]*>/g, '')
+            .replace(/[ \t]{2,}/g, ' ')
+            .replace(/^[ \t]+/, '')
+            .replace(/[ \t]+$/, '');
+  }
+
+  // ---------- shared logic (same as the sibling dedupe tool) ----------
+  function normKey(t){ return t.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function escapeHtml(s){
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // ---------- VTT parser ----------
+  function parseVtt(text){
+    const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/);
+    const cues = [];
+    let badTiming = 0;
+    let i = 0;
+    const n = lines.length;
+    const skipBlanks = () => { while(i < n && !lines[i].trim()) i++; };
+
+    skipBlanks();
+    // Optional WEBVTT header: header line plus optional kind/language
+    // metadata, terminated by a blank line.
+    if(i < n && /^\s*WEBVTT/i.test(lines[i])){
+      i++;
+      while(i < n && lines[i].trim() !== '' && !isTimingLine(lines[i])) i++;
+    }
+
+    while(true){
+      skipBlanks();
+      if(i >= n) break;
+
+      // NOTE blocks are comments — skip the whole block.
+      if(/^\s*NOTE\b/i.test(lines[i])){
+        while(i < n && lines[i].trim() !== '') i++;
+        continue;
+      }
+      // STYLE blocks define cue styling — skip to the closing brace.
+      if(/^\s*STYLE\b/i.test(lines[i])){
+        while(i < n && lines[i].indexOf('}') === -1) i++;
+        if(i < n) i++;
+        continue;
+      }
+
+      // Cue block: optional identifier line, then the timing line.
+      let j = i;
+      let id = null;
+      if(!isTimingLine(lines[j])){
+        id = lines[j].trim();
+        j++;
+      }
+      if(j >= n || !isTimingLine(lines[j])){
+        badTiming++;
+        while(j < n && lines[j].trim() !== '') j++;
+        i = j;
+        continue;
+      }
+      const tm = matchTiming(lines[j]);
+      j++;
+      const textLines = [];
+      while(j < n && lines[j].trim() !== ''){ textLines.push(lines[j]); j++; }
+      i = j;
+      cues.push({ id: id, start: tm.start, end: tm.end, lines: textLines });
+    }
+    return { cues: cues, badTiming: badTiming };
+  }
+
+  // ---------- SRT validation (re-parse what we generated) ----------
+  function splitBlocks(srt){
+    const blocks = [];
+    let cur = null;
+    const lines = srt.split(/\r?\n/);
+    for(let k = 0; k < lines.length; k++){
+      if(!lines[k].trim()){
+        if(cur){ blocks.push(cur); cur = null; }
+      } else {
+        if(!cur) cur = [];
+        cur.push(lines[k]);
+      }
+    }
+    if(cur) blocks.push(cur);
+    return blocks;
+  }
+
+  function validateSrt(srt, keepIds){
+    const problems = [];
+    const blocks = splitBlocks(srt);
+    if(!blocks.length){ problems.push('No cue blocks found in the output'); return problems; }
+    const timeRe = /^\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}$/;
+    let expected = 1;
+    blocks.forEach(function(b, idx){
+      const label = 'Cue ' + (idx + 1);
+      let tIdx = -1;
+      for(let k = 0; k < Math.min(b.length, 3); k++){
+        if(timeRe.test(b[k].trim())){ tIdx = k; break; }
+      }
+      if(tIdx === -1){
+        problems.push(label + ': no valid timing line (HH:MM:SS,mmm --> HH:MM:SS,mmm)');
+        return;
+      }
+      if(tIdx > 1) problems.push(label + ': unexpected line before the timing line');
+      if(!keepIds){
+        if(tIdx !== 1){
+          problems.push(label + ': timing line must be line 2, right after the cue number');
+        } else if(!/^\d+$/.test(b[0].trim()) || +b[0].trim() !== expected){
+          problems.push(label + ': cue number "' + b[0].trim() + '" is out of sequence (expected ' + expected + ')');
+        }
+      }
+      if(!b.slice(tIdx + 1).join(' ').trim()) problems.push(label + ': cue text is empty');
+      expected++;
+    });
+    return problems;
+  }
+
+  // ---------- main conversion ----------
+  function convert(){
+    const raw = input.value;
+    if(!raw.trim()){
+      toast('Paste some WebVTT first — or drop a .vtt file onto the box');
+      return;
+    }
+
+    const optStrip = $('optStripTags').checked;
+    const optDedupe = $('optDedupe').checked;
+    const optIds = $('optKeepIds').checked;
+
+    // Already-SRT input: comma timecodes and no WEBVTT header.
+    const looksSrt = !/^\s*WEBVTT/i.test(raw) && /\d{2}:\d{2}:\d{2},\d{3}\s*-->/.test(raw);
+
+    const parsed = parseVtt(raw);
+    const warnings = [];
+    let noText = 0, identical = 0, dupRemoved = 0, lastKey = null;
+    const outCues = [];
+
+    for(let ci = 0; ci < parsed.cues.length; ci++){
+      const c = parsed.cues[ci];
+      let lines = c.lines;
+      if(optStrip){
+        lines = lines.map(stripTags).filter(l => l.trim() !== '');
+      } else {
+        lines = lines.map(l => l.replace(/\s+$/, ''));
+      }
+      const text = lines.join('\n').trim();
+      if(!text){ noText++; continue; }
+      if(c.start === c.end) identical++;
+      if(optDedupe){
+        const key = normKey(text);
+        if(key && key === lastKey){ dupRemoved++; continue; }
+        lastKey = key;
+      }
+      outCues.push({ id: c.id, start: c.start, end: c.end, text: text });
+    }
+
+    if(parsed.badTiming) warnings.push(parsed.badTiming + ' block' + (parsed.badTiming > 1 ? 's' : '') + ' had an unparseable timing line — skipped');
+    if(noText) warnings.push(noText + ' cue' + (noText > 1 ? 's' : '') + ' had no text — skipped');
+    if(identical) warnings.push(identical + ' cue' + (identical > 1 ? 's' : '') + ' had identical start and end times — kept');
+    if(dupRemoved) warnings.push('Removed ' + dupRemoved + ' duplicate consecutive cue' + (dupRemoved > 1 ? 's' : '') + ' via the dedupe option');
+    if(!outCues.length && !warnings.length) warnings.push('No cues found — check that the input is valid WebVTT');
+
+    let srt = '';
+    for(let k = 0; k < outCues.length; k++){
+      const c = outCues[k];
+      const head = (optIds && c.id) ? c.id : String(k + 1);
+      srt += head + '\n' + fmtTs(c.start) + ' --> ' + fmtTs(c.end) + '\n' + c.text + '\n\n';
+    }
+    srt = srt ? srt.replace(/\n+$/, '') + '\n' : '';
+    output.value = srt;
+
+    $('stIn').textContent = parsed.cues.length.toLocaleString();
+    $('stOut').textContent = outCues.length.toLocaleString();
+    $('stWarn').textContent = warnings.length.toLocaleString();
+    $('stChars').textContent = srt.length.toLocaleString();
+
+    const info = $('infoBanner');
+    info.hidden = !looksSrt;
+    if(looksSrt){
+      info.textContent = 'Heads-up: this input looks like SRT already (comma timecodes, no WEBVTT header) — there is nothing to convert, but it was re-parsed, renumbered and cleaned for you anyway.';
+    }
+
+    const warnBox = $('warnBox');
+    warnBox.hidden = warnings.length === 0;
+    $('warnList').innerHTML = warnings.map(w => '<li>' + escapeHtml(w) + '</li>').join('');
+
+    const vb = $('validateBanner');
+    vb.hidden = false;
+    if(!outCues.length){
+      vb.className = 'saved info';
+      vb.textContent = 'Nothing to validate — no cues were produced.';
+    } else {
+      const problems = validateSrt(output.value, optIds);
+      if(!problems.length){
+        vb.className = 'saved';
+        vb.textContent = 'Valid SRT ✓ — format validated: ' + outCues.length + ' cue' + (outCues.length > 1 ? 's' : '') +
+          (optIds ? ', timing lines and text OK (cue identifiers kept, so numbering is relaxed).'
+                  : ', sequential numbering, timing lines and text all check out.');
+      } else {
+        vb.className = 'saved bad';
+        vb.innerHTML = '⚠ Validation found ' + problems.length + ' problem' + (problems.length > 1 ? 's' : '') + ' in the output:<br>' +
+          problems.map(p => escapeHtml(p)).join('<br>');
+      }
+    }
+
+    if(looksSrt) toast('Already SRT — cleaned & renumbered anyway');
+    else toast('Converted ' + outCues.length + ' cue' + (outCues.length === 1 ? '' : 's'));
+  }
+
+  // ---------- sample ----------
+  const SAMPLE =
+`WEBVTT
+Kind: captions
+Language: en
+
+NOTE This is a sample WebVTT file. NOTE blocks are comments
+and are skipped during conversion.
+
+intro
+00:00:01.000 --> 00:00:04.000
+<v Alex>Hey everyone, welcome back to the channel.
+Today we're talking subtitle formats.
+
+00:00:04.500 --> 00:00:07.250 align:start position:50%
+Line one of a two-line cue,
+with positioning settings on the timing line.
+
+c2
+00:08.500 --> 00:11.000
+<i>Italic</i> and <b>bold</b> inline tags get stripped.
+
+outro
+00:00:12.000 --> 00:00:14.500
+Thanks for watching — see you next time!`;
+
+  // ---------- UI ----------
+  let toastTimer = null;
+  function toast(msg){
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1600);
+  }
+
+  $('btnConvert').addEventListener('click', convert);
+  input.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key === 'Enter') convert(); });
+
+  $('btnSample').addEventListener('click', () => {
+    input.value = SAMPLE;
+    toast('Sample loaded — hit “Convert”');
+  });
+
+  $('btnClear').addEventListener('click', () => {
+    input.value = '';
+    output.value = '';
+    ['stIn', 'stOut', 'stWarn', 'stChars'].forEach(id => $(id).textContent = '0');
+    $('infoBanner').hidden = true;
+    $('warnBox').hidden = true;
+    $('validateBanner').hidden = true;
+    input.focus();
+  });
+
+  function downloadSrt(){
+    if(!output.value){ toast('Nothing to download yet — convert first'); return; }
+    const blob = new Blob([output.value], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'converted-from-vtt.srt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Downloaded converted-from-vtt.srt');
+  }
+
+  $('btnCopy').addEventListener('click', () => {
+    if(!output.value){ toast('Nothing to copy yet'); return; }
+    navigator.clipboard.writeText(output.value).then(() => toast('Copied!')).catch(() => {
+      output.select();
+      document.execCommand('copy');
+      toast('Copied!');
+    });
+  });
+
+  $('btnDownload').addEventListener('click', downloadSrt);
+  $('btnConvertDownload').addEventListener('click', () => { convert(); downloadSrt(); });
+
+  // ---------- drag & drop (.vtt files, read locally via FileReader) ----------
+  ['dragenter', 'dragover'].forEach(ev => {
+    input.addEventListener(ev, e => { e.preventDefault(); input.classList.add('dragover'); });
+  });
+  ['dragleave', 'dragend'].forEach(ev => {
+    input.addEventListener(ev, () => input.classList.remove('dragover'));
+  });
+  input.addEventListener('drop', e => {
+    e.preventDefault();
+    input.classList.remove('dragover');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(!file) return;
+    if(!/\.vtt$/i.test(file.name)) toast('“' + file.name + '” is not a .vtt file — trying it anyway');
+    const reader = new FileReader();
+    reader.onload = () => {
+      input.value = String(reader.result || '');
+      toast('Loaded ' + file.name + ' — hit “Convert”');
+    };
+    reader.onerror = () => toast('Could not read that file');
+    reader.readAsText(file);
+  });
+})();
+</script>
+</body>
+</html>
