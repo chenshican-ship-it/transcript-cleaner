@@ -1,9 +1,9 @@
 ---
 title: "Convert SRT to Plain Text Without Special Software"
-description: "Three practical ways to convert SRT to text: manual cleanup in a text editor, online SRT-to-text converters, and a free client-side cleaner — with an honest comparison."
+description: "Three ways to convert SRT to plain text: text-editor regex, online converters, and a free client-side cleaner — honestly compared."
 slug: "srt-to-text"
 published: false
-tags: ["subtitles", "srt", "video", "freetools"]
+tags: ["subtitles", "video", "tooling", "webdev"]
 canonical_url: "https://chenshican-ship-it.github.io/transcript-cleaner/blog/srt-to-text"
 ---
 

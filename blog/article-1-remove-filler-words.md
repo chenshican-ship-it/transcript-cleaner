@@ -3,7 +3,7 @@ title: "How to Remove Filler Words from a Transcript (Free, No Upload)"
 description: "Step-by-step guide to cleaning filler words (um, uh, you know) from YouTube transcripts, podcast text, and subtitle files — free, private, and fast."
 slug: "remove-filler-words-from-transcript"
 published: false
-tags: ["productivity", "video", "podcasting", "freetools"]
+tags: ["productivity", "video", "podcast", "tooling"]
 canonical_url: "https://chenshican-ship-it.github.io/transcript-cleaner/blog/remove-filler-words"
 ---
 

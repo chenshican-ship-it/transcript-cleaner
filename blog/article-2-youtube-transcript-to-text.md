@@ -1,9 +1,9 @@
 ---
 title: "YouTube Transcript to Clean Text: 3 Methods Compared"
-description: "Three ways to turn a messy YouTube transcript into clean, readable text — the built-in transcript panel, browser extensions, and a free client-side cleaner. Honest pros and cons."
+description: "Three ways to turn a messy YouTube transcript into clean text: the built-in panel, browser extensions, and a free client-side cleaner."
 slug: "youtube-transcript-to-text"
 published: false
-tags: ["video", "youtube", "productivity", "freetools"]
+tags: ["youtube", "video", "productivity", "tooling"]
 canonical_url: "https://chenshican-ship-it.github.io/transcript-cleaner/blog/youtube-transcript-to-text"
 ---
 
