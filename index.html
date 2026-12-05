@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcript Cleaner — Remove Timestamps, Fillers & Duplicate Captions Free</title>
+<meta name="description" content="Free online transcript cleaner. Paste YouTube transcripts, SRT/VTT subtitles or raw speech text and instantly remove timestamps, filler words (um, uh), duplicate caption lines. Runs 100% in your browser — nothing is uploaded.">
+<meta name="keywords" content="transcript cleaner, remove filler words, youtube transcript cleaner, srt to text, vtt cleaner, remove timestamps from transcript, clean youtube captions">
+<meta property="og:title" content="Transcript Cleaner — Free & Private">
+<meta property="og:description" content="Clean messy transcripts in one click. 100% browser-based, nothing uploaded.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://YOUR-USERNAME.github.io/transcript-cleaner/">
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --border:#2a2f3f;
+    --text:#e8eaf0; --muted:#9aa1b5; --accent:#5b8cff; --accent2:#7c5bff;
+    --green:#3ecf8e; --red:#ff6b6b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  header{text-align:center;padding:28px 0 8px}
+  header h1{font-size:2rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:6px;font-size:.98rem}
+  .badge{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid var(--green);color:var(--green);border-radius:999px;font-size:.78rem;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
+  textarea{width:100%;min-height:340px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:12px;font-family:Consolas,Menlo,monospace;font-size:.86rem;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  .options{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--text);cursor:pointer;user-select:none}
+  .opt input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .filler-row{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .filler-row label{font-size:.85rem;color:var(--muted)}
+  .filler-row input{flex:1;min-width:220px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 10px;font-size:.85rem}
+  .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  button{border:none;border-radius:8px;padding:11px 20px;font-size:.92rem;font-weight:600;cursor:pointer;transition:filter .15s}
+  button:hover{filter:brightness(1.12)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+  .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .btn-green{background:var(--green);color:#08281a}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .stat b{display:block;font-size:1.15rem;color:var(--accent)}
+  .stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#08281a;padding:10px 22px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:44px}
+  footer a{color:var(--accent)}
+  .howto{margin-top:26px}
+  .howto h3{font-size:1.05rem;margin-bottom:8px}
+  .howto ol{margin-left:20px;color:var(--muted);font-size:.92rem}
+  .howto li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Transcript Cleaner</h1>
+    <p>Paste a messy transcript or subtitle file → get clean, readable text. Remove timestamps, filler words &amp; duplicate caption lines.</p>
+    <span class="badge">🔒 100% private — everything runs in your browser, nothing is uploaded</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Input</h2>
+      <textarea id="input" placeholder="Paste YouTube transcript, SRT/VTT subtitles, or raw text with timestamps…
+
+Supported:
+• YouTube “Show transcript” copies (0:12 text)
+• SRT / WebVTT subtitle files
+• Plain text with [Music] tags, speaker labels, etc."></textarea>
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="optTimestamps" checked> Remove timestamps</label>
+        <label class="opt"><input type="checkbox" id="optFillers" checked> Remove filler words</label>
+        <label class="opt"><input type="checkbox" id="optTags" checked> Remove [Music]/[Applause] tags</label>
+        <label class="opt"><input type="checkbox" id="optDedupe" checked> Remove duplicate caption lines</label>
+        <label class="opt"><input type="checkbox" id="optParagraphs"> Merge into paragraphs</label>
+      </div>
+      <div class="filler-row">
+        <label for="fillers">Fillers to remove:</label>
+        <input id="fillers" value="um, uh, er, ah, hmm, you know, i mean, kind of, sort of, basically, literally" spellcheck="false">
+      </div>
+      <div class="btnrow">
+        <button class="btn-primary" id="btnClean">✨ Clean it</button>
+        <button class="btn-ghost" id="btnSample">Load sample</button>
+        <button class="btn-ghost" id="btnClear">Clear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Clean output</h2>
+      <textarea id="output" readonly placeholder="Clean text appears here…"></textarea>
+      <div class="stats">
+        <div class="stat"><b id="stWords">0</b><span>words</span></div>
+        <div class="stat"><b id="stChars">0</b><span>characters</span></div>
+        <div class="stat"><b id="stRead">0 min</b><span>read time</span></div>
+        <div class="stat"><b id="stSaved">0%</b><span>trimmed</span></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-green" id="btnCopy">📋 Copy</button>
+        <button class="btn-ghost" id="btnDownload">⬇ Download .txt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card howto">
+    <h3>How to get a YouTube transcript</h3>
+    <ol>
+      <li>Open the video on YouTube → click <b>…more</b> under the title → <b>Show transcript</b>.</li>
+      <li>Click the timestamp toggle (⋮) and turn <b>Toggle timestamps OFF</b> if possible, then click all the text (Ctrl+A inside the panel) and copy.</li>
+      <li>Paste it here, hit <b>Clean it</b>, and copy the result. Works just as well with SRT/VTT files from any video editor or Whisper export.</li>
+    </ol>
+  </div>
+
+  <footer>
+    Free forever · No signup · No data leaves your device ·
+    <a href="#" id="proLink">Want batch mode &amp; custom rules? Get Pro →</a>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const input = $('input'), output = $('output');
+
+  // ---------- format detection ----------
+  function isSrtLine(l){ return /^\s*\d{1,2}:\d{2}(:\d{2})?[,.]\d{1,3}\s*-->/.test(l); }
+  function detectFormat(text){
+    if(/^\s*WEBVTT/.test(text)) return 'vtt';
+    const lines = text.split(/\r?\n/);
+    if(lines.some(isSrtLine)) return 'srt';
+    if(/^\s*\d{1,2}:\d{2}(:\d{2})?\s+\S/m.test(text)) return 'youtube';
+    return 'plain';
+  }
+
+  // ---------- parse into segments ----------
+  function parse(text, fmt){
+    const segs = [];
+    const lines = text.split(/\r?\n/);
+    if(fmt === 'srt' || fmt === 'vtt'){
+      let i = 0;
+      while(i < lines.length){
+        if(isSrtLine(lines[i])){
+          const ts = lines[i].split('-->')[0].trim();
+          i++;
+          const buf = [];
+          while(i < lines.length && lines[i].trim() !== '' && !/^\s*\d+\s*$/.test(lines[i]) && !isSrtLine(lines[i])){
+            buf.push(lines[i].trim()); i++;
+          }
+          if(buf.length) segs.push({ts, text: buf.join(' ')});
+        } else i++;
+      }
+    } else if(fmt === 'youtube'){
+      for(const l of lines){
+        const m = l.match(/^\s*(?:(\d{1,2}:\d{2}(?::\d{2})?)\s*)?(.*)$/);
+        if(m && m[1]) segs.push({ts:m[1], text:m[2].trim()});
+        else if(m && m[2].trim()) segs.push({ts:'', text:m[2].trim()});
+      }
+    } else {
+      for(const l of lines) if(l.trim()) segs.push({ts:'', text:l.trim()});
+    }
+    return segs;
+  }
+
+  // ---------- cleaning steps ----------
+  function stripTags(t){ return t.replace(/\[(music|applause|laughter|silence|inaudible[^\]]*|background music|snoring|coughing|beep|intro|outro|credits)\]/gi, '').replace(/\((music|applause|laughter|silence)\)/gi, ''); }
+
+  function stripFillers(t, fillers){
+    for(const f of fillers){
+      if(!f) continue;
+      const esc = f.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if(!esc) continue;
+      const re = new RegExp('(^|[^A-Za-z0-9])\\s*[,;:]?\\s*' + esc + '\\s*[,;:]?([^A-Za-z0-9]|$)', 'gi');
+      // NOTE: groups are (pre)(post) only — the filler itself is not captured
+      t = t.replace(re, (m, pre, post) => {
+        if (pre === '') return post || '';                                  // filler at segment start
+        if (/[.!?]/.test(pre)) return (post && /[.,;:!?]/.test(post)) ? pre + post : pre + ' ' + (post || '');
+        if (/[,;:]/.test(pre)) return post || ' ';                          // drop comma wrapping the filler
+        return pre + (post || '');                                          // pre was a space / other char
+      });
+    }
+    // punctuation hygiene
+    return t.replace(/\s+([,.;:])/g, '$1')
+            .replace(/,\s*,/g, ',')
+            .replace(/([.!?])\s+[.,;:]/g, '$1')
+            .replace(/([.!?])\1+/g, '$1')
+            .replace(/\s{2,}/g, ' ')
+            .replace(/^[\s,;:-]+/, '')
+            .replace(/[\s,;:-]+$/, '')
+            .trim();
+  }
+
+  function normKey(t){ return t.toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function clean(){
+    const raw = input.value;
+    if(!raw.trim()){ toast('Paste something first!'); return; }
+    const fmt = detectFormat(raw);
+    let segs = parse(raw, fmt);
+    const origWords = countWords(raw);
+
+    const optTs = $('optTimestamps').checked;
+    const optFill = $('optFillers').checked;
+    const optTags = $('optTags').checked;
+    const optDup = $('optDedupe').checked;
+    const optPara = $('optParagraphs').checked;
+    const fillers = $('fillers').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+
+    let out = [];
+    let lastKey = null;
+    for(const s of segs){
+      let t = s.text;
+      if(optTags) t = stripTags(t);
+      if(optFill) t = stripFillers(t, fillers);
+      t = t.replace(/\s{2,}/g, ' ').trim();
+      if(!t) continue;
+      if(optDup){
+        const k = normKey(t);
+        if(k && k === lastKey) continue;   // skip rolling-caption duplicates
+        lastKey = k;
+      }
+      out.push(optTs ? t : (s.ts ? s.ts + '  ' + t : t));
+    }
+
+    let text = optPara ? mergeParagraphs(out) : out.join('\n');
+
+    // tidy leading/trailing junk
+    text = text.replace(/^\n+|\n+$/g, '');
+
+    // sentence-aware capitalization (after . ! ? and at the very start)
+    text = text.replace(/([.!?]\s+)([a-z])/g, (m, p, c) => p + c.toUpperCase());
+    text = text.replace(/^[a-z]/, c => c.toUpperCase());
+    output.value = text;
+
+    const w = countWords(text);
+    $('stWords').textContent = w.toLocaleString();
+    $('stChars').textContent = text.length.toLocaleString();
+    $('stRead').textContent = Math.max(1, Math.round(w/200)) + ' min';
+    const saved = origWords ? Math.round((1 - w/origWords)*100) : 0;
+    $('stSaved').textContent = (saved>0?saved:0) + '%';
+  }
+
+  function mergeParagraphs(lines){
+    const paras = [];
+    let cur = [];
+    for(const l of lines){
+      cur.push(l);
+      const joined = cur.join(' ');
+      if(joined.length > 420 || /[.!?"]$/.test(l) && joined.length > 180){
+        paras.push(cur.join(' ')); cur = [];
+      }
+    }
+    if(cur.length) paras.push(cur.join(' '));
+    return paras.join('\n\n');
+  }
+
+  function countWords(t){ return (t.match(/\S+/g) || []).length; }
+
+  // ---------- UI ----------
+  function toast(msg){
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(()=>el.classList.remove('show'), 1600);
+  }
+
+  $('btnClean').addEventListener('click', clean);
+  input.addEventListener('keydown', e=>{ if((e.ctrlKey||e.metaKey) && e.key==='Enter') clean(); });
+
+  $('btnCopy').addEventListener('click', ()=>{
+    if(!output.value){ toast('Nothing to copy yet'); return; }
+    navigator.clipboard.writeText(output.value).then(()=>toast('Copied!')).catch(()=>{
+      output.select(); document.execCommand('copy'); toast('Copied!');
+    });
+  });
+
+  $('btnDownload').addEventListener('click', ()=>{
+    if(!output.value){ toast('Nothing to download yet'); return; }
+    const blob = new Blob([output.value], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'cleaned-transcript.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  $('btnClear').addEventListener('click', ()=>{
+    input.value = ''; output.value = '';
+    ['stWords','stChars','stSaved'].forEach(id=>$(id).textContent='0');
+    $('stRead').textContent = '0 min';
+    input.focus();
+  });
+
+  $('btnSample').addEventListener('click', ()=>{
+    input.value =
+`0:04  Welcome back to the channel, everyone. Um, so today we're going to talk about
+0:09  productivity systems, you know, and how I finally, like, stopped drowning in
+0:14  my own to-do list. Uh, first up — the two-minute rule.
+0:20  The two-minute rule is simple: if a task takes less than two minutes, do it
+0:25  right now. Don't defer it. Um, this alone cleared, like, forty items off my list.
+0:31  [Music]
+0:33  Next: time-blocking. Instead of a to-do list, assign every task a slot on
+0:38  your calendar. You know, your calendar is the only thing that actually forces
+0:43  you to act. I mean, lists are suggestions; calendar slots are commitments.
+0:49  [Applause]
+0:51  And finally, the weekly review. Every Friday I spend twenty minutes asking:
+0:56  what worked, what didn't, and what gets deleted entirely. Basically, ruthless
+1:02  deletion is the real productivity hack.`;
+    toast('Sample loaded — hit “Clean it”');
+  });
+
+  $('proLink').addEventListener('click', e=>{
+    e.preventDefault();
+    toast('Pro version coming soon — batch mode, custom rules, Markdown export');
+  });
+})();
+</script>
+</body>
+</html>
