@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Remove Filler Words from a Transcript (Free, No Upload) — Transcript Cleaner Blog</title>
+<meta name="description" content="Step-by-step guide to cleaning filler words (um, uh, you know) from YouTube transcripts, podcast text, and subtitle files — free, private, and fast.">
+<style>
+  :root{--bg:#0f1117;--panel:#171a23;--border:#2a2f3f;--text:#e8eaf0;--muted:#9aa1b5;--accent:#5b8cff;--accent2:#7c5bff;--code:#12141c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .back{display:inline-block;margin-bottom:22px;font-size:.9rem}
+  h1{font-size:1.8rem;line-height:1.3;margin-bottom:10px}
+  h2{font-size:1.25rem;margin:34px 0 12px;padding-top:6px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 24px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--panel)}
+  code{background:var(--code);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.88em}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;margin:14px 0 20px}
+  pre code{background:none;border:none;padding:0}
+  .meta{color:var(--muted);font-size:.85rem;margin-bottom:26px}
+  .cta{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Blog</a> &nbsp;·&nbsp; <a class="back" href="../">Transcript Cleaner app →</a>
+  <h1>How to Remove Filler Words from a Transcript (Free, No Upload)</h1>
+  <p class="meta">If you've ever read a raw transcript — straight from YouTube auto-captions, a Whisper export, or a Zoom recording — you know the pain. Every third word is "um", "uh", or "you know". Sentence fragments repeat themselves. Timestamps break the flow. Cleaning it up by hand can take longer than the meeting itself.</p>
+  <p>This guide shows three ways to remove filler words from a transcript, from "two minutes of clicking" to "fully automated pipeline" — and how to do it without uploading your content to someone else's server.</p>
+
+  <h2>Why filler words matter more than you think</h2>
+  <p>Filler words aren't just annoying to read. If you repurpose transcripts — into blog posts, show notes, subtitles, or AI summaries — they actively hurt the output:</p>
+  <ul>
+    <li><strong>Readability:</strong> a human-cleaned script reads 30–40% faster than a raw one.</li>
+    <li><strong>AI quality:</strong> LLM summarization and translation tools produce noticeably better results on clean text. Fillers and duplicate caption lines add noise that models can't distinguish from content.</li>
+    <li><strong>SEO:</strong> repurposed transcript content ranks better when it reads like writing, not speech.</li>
+  </ul>
+  <p>So "clean the transcript first" is step zero for any repurposing workflow.</p>
+
+  <h2>Method 1: The free one-click cleaner (fastest)</h2>
+  <p>For most people, this is all you need:</p>
+  <ol>
+    <li>Copy your transcript (from YouTube's "Show transcript" panel, a <code>.srt</code> or <code>.vtt</code> file, or any text export).</li>
+    <li>Paste it into <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a>.</li>
+    <li>Hit <strong>Clean it</strong>.</li>
+  </ol>
+  <p>The tool removes:</p>
+  <ul>
+    <li>Timestamps (<code>0:04</code>, <code>00:01:23,456 --&gt; …</code>)</li>
+    <li>Filler words: <em>um, uh, er, ah, hmm, you know, I mean, kind of, sort of, basically, literally</em> — and any custom words you add</li>
+    <li>Closed-caption tags like <code>[Music]</code>, <code>[Applause]</code>, <code>[Laughter]</code></li>
+    <li>Duplicate rolling-caption lines (the "so I was / so I was / so I was walking" artifact YouTube auto-captions produce)</li>
+  </ul>
+  <p>It can also merge everything into readable paragraphs, count words, and estimate reading time. Output copies to your clipboard or downloads as <code>.txt</code>.</p>
+  <div class="cta">
+    <strong>🔒 The privacy angle matters:</strong> the cleaner runs entirely in your browser. Your transcript is never uploaded anywhere — there is no server component at all. If you're cleaning unpublished interview content, client contracts, or recordings under NDA, that's the difference between "safe" and "don't".
+    <br><br>→ <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Try it free — no signup</a>
+  </div>
+
+  <h2>Method 2: Find-and-replace in any text editor (no tools)</h2>
+  <p>If you're already in Word, Google Docs, or VS Code and only need light cleanup:</p>
+  <ol>
+    <li>Open the find-and-replace dialog (Ctrl+H).</li>
+    <li>Replace, one at a time: <code>Um, </code> → nothing, <code>Uh, </code> → nothing, <code>You know, </code> → nothing, <code>I mean, </code> → nothing.</li>
+    <li>Clean timestamps with a regex: search <code>\d{1,2}:\d{2}\s</code> (enable "regular expressions" in VS Code or Docs) and replace with nothing.</li>
+    <li>Fix double spaces and stray punctuation by hand.</li>
+  </ol>
+  <p>This works, but it's fragile: every transcript has different fillers, and regex timestamps often mangle legitimate text ("see 12:30"). Budget 15–30 minutes per transcript. Fine for one document; painful for fifty.</p>
+
+  <h2>Method 3: Scripted pipeline (for power users)</h2>
+  <p>If you process transcripts programmatically (batch podcast workflows, RAG pipelines), a small Python script covers 80% of cases:</p>
+  <pre><code>import re
+
+FILLERS = ["um", "uh", "er", "ah", "hmm", "you know", "i mean"]
+
+def clean(text: str) -&gt; str:
+    # strip YouTube/SRT timestamps
+    text = re.sub(r"\d{1,2}:\d{2}(:\d{2})?[,.]?\d*\s*", "", text)
+    # strip caption tags
+    text = re.sub(r"\[(music|applause|laughter)\]", "", text, flags=re.I)
+    # strip fillers at word boundaries
+    for f in FILLERS:
+        text = re.sub(rf"\b{re.escape(f)}\b[,]?\s*", "", text, flags=re.I)
+    # collapse whitespace
+    return re.sub(r"\s{2,}", " ", text).strip()</code></pre>
+  <p>Watch out for the classics: word boundaries protect words like "understand" from losing their inner letters, but multi-word fillers like "you know" still eat legitimate uses ("I know you know" → "I know"). Review output before shipping it anywhere public.</p>
+
+  <h2>Filler word checklist by transcript source</h2>
+  <table>
+    <tr><th>Source</th><th>Typical junk</th><th>What to remove first</th></tr>
+    <tr><td>YouTube auto-captions</td><td>rolling duplicates, <code>[Music]</code>, no punctuation</td><td>duplicates + tags</td></tr>
+    <tr><td>Whisper exports</td><td>hallucinated tags, repeated phrases at silence</td><td>tags + repeats</td></tr>
+    <tr><td>Zoom/Teams exports</td><td>speaker labels, timestamps, interjections</td><td>labels + timestamps</td></tr>
+    <tr><td>Rev / professional</td><td>usually clean; occasional <code>[inaudible]</code></td><td>minimal</td></tr>
+  </table>
+
+  <h2>FAQ</h2>
+  <p><strong>Does removing filler words change the meaning?</strong><br>
+  Only if you over-clean. Removing "um/uh" is safe; removing "like", "actually", or "basically" can change nuance. That's why the cleaner makes the filler list editable — keep what matters to your content.</p>
+  <p><strong>Can I clean transcripts without internet?</strong><br>
+  Yes — that's the point of a browser-based tool. Download the page once (or keep the tab open) and it keeps working offline.</p>
+  <p><strong>What about really long transcripts (2+ hours)?</strong><br>
+  Paste in chunks, or split the SRT file by timestamp. Batch processing is the most-requested feature for the next version — watch this space.</p>
+
+  <footer>
+    <em>Want to skip all three methods?</em> <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> does Method 1 in one click, free, with nothing uploaded.
+  </footer>
+</div>
+</body>
+</html>
