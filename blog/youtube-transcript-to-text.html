@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Transcript to Clean Text: 3 Methods Compared — Transcript Cleaner Blog</title>
+<meta name="description" content="Three ways to turn a messy YouTube transcript into clean, readable text — the built-in transcript panel, browser extensions, and a free client-side cleaner. Honest pros and cons.">
+<style>
+  :root{--bg:#0f1117;--panel:#171a23;--border:#2a2f3f;--text:#e8eaf0;--muted:#9aa1b5;--accent:#5b8cff;--accent2:#7c5bff;--code:#12141c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .back{display:inline-block;margin-bottom:22px;font-size:.9rem}
+  h1{font-size:1.8rem;line-height:1.3;margin-bottom:10px}
+  h2{font-size:1.25rem;margin:34px 0 12px;padding-top:6px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 24px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--panel)}
+  code{background:var(--code);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.88em}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;margin:14px 0 20px}
+  pre code{background:none;border:none;padding:0}
+  .meta{color:var(--muted);font-size:.85rem;margin-bottom:26px}
+  .cta{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Blog</a> &nbsp;·&nbsp; <a class="back" href="../">Transcript Cleaner app →</a>
+  <h1>YouTube Transcript to Clean Text: 3 Methods Compared</h1>
+  <p class="meta">You found the video. You need the words from it — for show notes, an article, an AI summary, or just to search inside a two-hour talk. YouTube already gives you a transcript, but what you get out of the "Show transcript" panel is raw: timestamps everywhere, no punctuation, duplicate lines, and <code>[Music]</code> tags interrupting every third sentence.</p>
+  <p>Here are the three methods that actually work for turning a YouTube transcript into clean text, with an honest look at what each one costs you — in clicks, in privacy, and in output quality.</p>
+
+  <h2>Method 1: YouTube's built-in "Show transcript" panel</h2>
+  <p>No install, no account, no third party. This is the baseline every other method builds on.</p>
+  <p><strong>How to get the transcript:</strong></p>
+  <ol>
+    <li>Open the video and expand the description (click <code>...more</code>).</li>
+    <li>Scroll to the bottom and click <strong>Show transcript</strong>.</li>
+    <li>A transcript box appears next to the player, with the full text scrolling along with the audio.</li>
+    <li>Click the three-dot menu at the top-right of that box and choose <strong>Toggle timestamps</strong> to hide the timestamps on screen.</li>
+    <li>Click anywhere inside the panel, press <code>Ctrl+A</code> (Cmd+A on Mac), then <code>Ctrl+C</code> to copy.</li>
+  </ol>
+  <p><strong>The limitations you're signing up for:</strong></p>
+  <ul>
+    <li><strong>No punctuation.</strong> Auto-generated captions arrive almost entirely without periods, commas, or capital letters.</li>
+    <li><strong>Duplicate rolling-caption lines.</strong> Captions update in a rolling window as the video plays; copy the panel mid-playback and you'll get lines repeated ("so I was / so I was / so I was walking").</li>
+    <li><strong>Filler words and tags stay.</strong> Every "um", "you know", and <code>[Applause]</code> comes with it.</li>
+    <li><strong>Timestamps may still ride along.</strong> Toggling them off helps for on-screen reading, but depending on how you copy, they can still end up in your clipboard.</li>
+    <li><strong>Only works if captions exist.</strong> Videos without auto-captions or creator-uploaded captions simply have no transcript.</li>
+  </ul>
+  <p>For a quick personal note, this is fine. For anything you'll publish or feed to an AI tool, keep reading — because the raw copy needs one more step.</p>
+
+  <h2>Method 2: Browser extensions and transcript-download sites</h2>
+  <p>A whole ecosystem exists for this: Chrome extensions that add a "copy transcript" button to every video, and websites where you paste a video URL and get back a <code>.txt</code> or <code>.srt</code> file.</p>
+  <p><strong>The honest convenience case:</strong> they're genuinely fast. One click gets you the full transcript, some let you pick paragraph mode or strip timestamps at the source, and downloading an <code>.srt</code> is useful if you need subtitles rather than prose.</p>
+  <p><strong>The fine print most people skip:</strong></p>
+  <ul>
+    <li><strong>Extensions ask for more access than they need.</strong> A transcript tool only needs YouTube — but browser extensions typically request "read and change all your data on all websites", which is every page you visit, including your email and banking. Plenty of "helpful" extensions have been caught harvesting browsing data. If you install one, check the review count, the developer's other work, and the update history.</li>
+    <li><strong>"Free" online services monetize somehow.</strong> Ads, logged IPs, or logged content are the usual business models. If you paste an unpublished interview, a client recording, or anything under NDA into an unknown website, you have no way to verify what happens to it after you hit enter.</li>
+    <li><strong>The output is the same raw material anyway.</strong> These tools fetch the same auto-captions YouTube already has. They save you the copy-paste; they don't save you the cleanup.</li>
+  </ul>
+  <p>There is a middle ground — tools that explicitly process everything locally in your browser — but "privacy-first" is a marketing claim until you verify it. The DevTools Network tab will tell you whether data actually leaves your machine.</p>
+
+  <h2>Method 3: Copy it yourself, then clean it with a client-side tool</h2>
+  <p>This is the method I'd recommend for anyone repurposing transcripts: use Method 1's zero-install copy, then run the raw text through a cleaner that fixes the junk automatically.</p>
+  <p><a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> does exactly this, and it takes about two clicks: paste the transcript, hit <strong>Clean it</strong>. It removes:</p>
+  <ul>
+    <li>Timestamps (<code>0:04</code>, and full <code>00:01:23,456 --&gt; …</code> subtitle lines)</li>
+    <li>Filler words: <em>um, uh, er, hmm, you know, I mean…</em> (the list is editable)</li>
+    <li>Caption tags like <code>[Music]</code>, <code>[Applause]</code>, <code>[Laughter]</code></li>
+    <li>Duplicate rolling-caption lines — the single biggest source of mess in copied YouTube transcripts</li>
+  </ul>
+  <p>It can merge everything into readable paragraphs, show word counts, and copy or download the result as <code>.txt</code>.</p>
+  <div class="cta">
+    <strong>🔒 The privacy angle matters here:</strong> Transcript Cleaner runs 100% in your browser. There is no server component, nothing is uploaded, and it keeps working offline once the page loads. If you're handling unpublished interviews, client recordings, or anything under NDA, that's the difference between "safe to paste" and "don't".
+    <br><br>→ <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Try it free — no signup</a>
+  </div>
+  <p>One honest caveat: no cleaner can invent punctuation that the auto-captions never had. It removes the noise around the words; it can't turn speech into edited prose. For most repurposing workflows that's enough — and it beats every alternative on effort.</p>
+
+  <h2>The comparison, side by side</h2>
+  <table>
+    <tr><th></th><th>Method 1: Built-in panel</th><th>Method 2: Extensions / sites</th><th>Method 3: Panel copy + client-side cleaner</th></tr>
+    <tr><td>Cost</td><td>Free</td><td>Free (paid tiers exist)</td><td>Free</td></tr>
+    <tr><td>Install</td><td>Nothing</td><td>Extension, or trusting a website</td><td>Nothing</td></tr>
+    <tr><td>Privacy</td><td>Nothing leaves YouTube</td><td>Broad extension permissions; unknown servers may log content</td><td>Nothing uploaded — processing stays in your browser</td></tr>
+    <tr><td>Output quality</td><td>Raw: timestamps, duplicates, fillers, no punctuation</td><td>Same raw material, sometimes reformatted</td><td>Clean: duplicates, fillers, tags, and timestamps removed; paragraph mode</td></tr>
+    <tr><td>Effort</td><td>Copy + manual cleanup</td><td>One click, but vetting required</td><td>Paste + one click</td></tr>
+    <tr><td>Best for</td><td>Quick personal notes</td><td>Bulk SRT downloads</td><td>Repurposing, AI summaries, anything published or sensitive</td></tr>
+  </table>
+
+  <h2>Which method should you pick?</h2>
+  <ul>
+    <li><strong>Just taking notes on a public video?</strong> Method 1. Toggle timestamps, copy, done.</li>
+    <li><strong>Repurposing into an article, show notes, or an AI prompt?</strong> Method 1 for the copy, then Method 3 to clean it. Duplicates and filler words measurably hurt both human readability and AI output quality.</li>
+    <li><strong>Handling unpublished or confidential recordings?</strong> Client-side only — Method 3, or nothing at all.</li>
+  </ul>
+
+  <h2>FAQ</h2>
+  <p><strong>Can I get a YouTube transcript without installing anything?</strong><br>
+  Yes. Every video with captions has YouTube's built-in "Show transcript" panel — no account, no extension, no website. It's the starting point for all three methods above.</p>
+  <p><strong>Why do YouTube transcripts have duplicate lines?</strong><br>
+  Auto-captions render in a rolling window that updates as the speaker talks. When you copy the panel — especially mid-playback — the same line can be captured two or three times as it moves through the window. A cleaner with deduplication collapses those repeats automatically.</p>
+  <p><strong>Is it safe to paste a transcript into an online tool?</strong><br>
+  It depends entirely on where the processing happens. If the site uploads your text to a server, assume it could be stored or logged. Client-side tools do the work in your browser and never send anything anywhere — that's the question to ask before pasting anything unpublished. When in doubt, prefer tools that state "runs entirely in your browser" and have no signup or upload step.</p>
+  <p><strong>Do YouTube transcripts include punctuation?</strong><br>
+  Auto-generated captions: almost never. Creator-uploaded (manual) captions: usually yes. If you need punctuation, check whether the video offers manual captions as an alternative track — otherwise plan on light editing after cleaning.</p>
+
+  <footer>
+    <em>Want the two-click version?</em> <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> turns any raw transcript — a YouTube copy, an SRT, or a VTT file — into clean paragraphs, free, with nothing uploaded.
+  </footer>
+</div>
+</body>
+</html>
