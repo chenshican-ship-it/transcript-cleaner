@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subtitle Time Shifter — Shift SRT/VTT Timing Free</title>
+<meta name="description" content="Shift all SRT and WebVTT timestamps by an offset or reset the first cue to 00:00. Free, private, 100% in-browser — nothing is uploaded, ever.">
+<meta name="keywords" content="subtitle time shift, shift subtitle timestamps, srt timestamp shifter, vtt time shift, sync subtitles to audio, adjust subtitle timing, subtitle delay free">
+<meta property="og:title" content="Subtitle Time Shifter — Free & Private">
+<meta property="og:description" content="Shift every SRT/VTT timestamp by hours, minutes or seconds. 100% browser-based, nothing uploaded.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://chenshican-ship-it.github.io/transcript-cleaner/time-shift/">
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --border:#2a2f3f;
+    --text:#e8eaf0; --muted:#9aa1b5; --accent:#5b8cff; --accent2:#7c5bff;
+    --green:#3ecf8e; --red:#ff6b6b; --amber:#f0b454;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+  .navlinks{display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:.88rem;padding-top:4px}
+  .navlinks a{color:var(--accent);text-decoration:none}
+  .navlinks a:hover{text-decoration:underline}
+  header{text-align:center;padding:28px 0 8px}
+  header h1{font-size:2rem;font-weight:700;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:6px;font-size:.98rem;max-width:780px;margin-left:auto;margin-right:auto}
+  .badge{display:inline-block;margin-top:10px;padding:4px 12px;border:1px solid var(--green);color:var(--green);border-radius:999px;font-size:.78rem;letter-spacing:.3px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .card h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:12px}
+  textarea{width:100%;min-height:340px;background:var(--panel2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:12px;font-family:Consolas,Menlo,monospace;font-size:.86rem;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--accent)}
+  textarea.dragover{border-color:var(--accent);background:rgba(91,140,255,.07)}
+  .hint{margin-top:8px;font-size:.8rem;color:var(--muted)}
+  .options{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}
+  .opt{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--text);cursor:pointer;user-select:none}
+  .opt input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .opttitle{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-top:16px}
+  fieldset{border:none;margin:0;padding:0;min-width:0}
+  fieldset.dim{opacity:.45}
+  .shiftrow{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:10px}
+  .numfield{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}
+  .numfield input,#targetTime{width:80px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:7px 9px;font-size:.88rem}
+  #targetTime{width:150px;font-family:Consolas,Menlo,monospace}
+  .numfield input:focus,#targetTime:focus{outline:none;border-color:var(--accent)}
+  .fileline{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  #fileName{font-size:.8rem;color:var(--muted)}
+  .btnrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  button{border:none;border-radius:8px;padding:11px 20px;font-size:.92rem;font-weight:600;cursor:pointer;transition:filter .15s}
+  button:hover{filter:brightness(1.12)}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+  .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+  .btn-green{background:var(--green);color:#08281a}
+  .saved{margin-top:14px;padding:9px 14px;border:1px solid var(--green);border-radius:8px;color:var(--green);background:rgba(62,207,142,.08);font-size:.9rem;font-weight:600}
+  .saved.info{border-color:var(--accent);color:var(--accent);background:rgba(91,140,255,.08)}
+  .saved.bad{border-color:var(--red);color:var(--red);background:rgba(255,107,107,.08)}
+  .warnbox{margin-top:14px;padding:9px 14px;border:1px solid var(--amber);border-radius:8px;color:var(--amber);background:rgba(240,180,84,.07);font-size:.88rem}
+  .warnbox ul{margin:4px 0 0 18px}
+  .warnbox details{margin-top:6px}
+  .warnbox summary{cursor:pointer;font-weight:600}
+  .warnbox details div{margin-top:4px}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .stat b{display:block;font-size:1.15rem;color:var(--accent)}
+  .stat span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--green);color:#08281a;padding:10px 22px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.show{opacity:1}
+  .faq{margin-top:26px}
+  .faq details{border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:10px;background:var(--panel2)}
+  .faq summary{cursor:pointer;font-weight:600;font-size:.95rem}
+  .faq details p{color:var(--muted);font-size:.92rem;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:44px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="navlinks" aria-label="Site navigation">
+    <a href="../">← Transcript Cleaner</a>
+    <span>
+      <a href="../dedupe-subtitles/">Subtitle dedupe</a> ·
+      <a href="../vtt-to-srt/">VTT to SRT</a>
+    </span>
+  </nav>
+
+  <header>
+    <h1>Subtitle Time Shifter</h1>
+    <p>Shift every timestamp in your SRT or WebVTT file by hours, minutes and seconds — or snap the first cue to a target time. Free, private, and the whole thing runs in your browser.</p>
+    <span class="badge">🔒 100% private — everything runs in your browser, nothing is uploaded</span>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Your subtitles in</h2>
+      <textarea id="input" placeholder="Paste SRT or WebVTT here…
+
+Works with:
+• SRT (comma milliseconds, numbered cues)
+• WebVTT (dot milliseconds, WEBVTT header, NOTE/STYLE blocks, cue IDs)
+• Timecodes like 00:00:26,000 / 00:00:26.000 / 00:26.000
+• CRLF or LF line endings"></textarea>
+      <p class="hint">…or drag &amp; drop a .srt / .vtt / .txt file onto the box — it is read locally and never leaves your device.</p>
+      <div class="fileline">
+        <button class="btn-ghost" id="btnOpen">📂 Open file…</button>
+        <input type="file" id="filePick" accept=".srt,.vtt,.txt" hidden>
+        <span id="fileName"></span>
+      </div>
+
+      <div class="opttitle">Shift mode</div>
+      <div class="options" style="margin-top:4px">
+        <label class="opt"><input type="radio" name="mode" id="modeOffset" checked> Shift by offset</label>
+        <label class="opt"><input type="radio" name="mode" id="modeReset"> Reset start of first cue</label>
+      </div>
+
+      <fieldset id="offsetField">
+        <div class="shiftrow">
+          <label class="opt"><input type="radio" name="sign" id="signFwd" checked> Forward&nbsp;(+)</label>
+          <label class="opt"><input type="radio" name="sign" id="signBack"> Backward&nbsp;(−)</label>
+        </div>
+        <div class="shiftrow">
+          <span class="numfield"><input type="number" id="inHours" min="0" step="any" value="0" aria-label="Hours"> h</span>
+          <span class="numfield"><input type="number" id="inMins" min="0" step="any" value="0" aria-label="Minutes"> m</span>
+          <span class="numfield"><input type="number" id="inSecs" min="0" step="any" value="0" aria-label="Seconds"> s</span>
+        </div>
+      </fieldset>
+
+      <fieldset id="resetField" class="dim">
+        <div class="shiftrow">
+          <span class="numfield">First cue start →</span>
+          <input type="text" id="targetTime" value="00:00:00,000" aria-label="Target start time">
+          <span class="hint" style="margin:0">HH:MM:SS,mmm — everything shifts relative to it</span>
+        </div>
+      </fieldset>
+
+      <div class="options">
+        <label class="opt"><input type="checkbox" id="optClamp" checked> Clamp at zero</label>
+        <label class="opt"><input type="checkbox" id="optKeepIds" checked> Keep cue IDs (WebVTT)</label>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn-primary" id="btnShift">⏱ Shift timestamps</button>
+        <button class="btn-ghost" id="btnSample">Load sample</button>
+        <button class="btn-ghost" id="btnClear">Clear</button>
+      </div>
+      <p class="hint">“Load sample” alternates between an SRT example (with an hour-rollover cue) and a WebVTT example (with a NOTE block, cue IDs and cue settings).</p>
+    </div>
+
+    <div class="card">
+      <h2>2 · Shifted out</h2>
+      <textarea id="output" readonly placeholder="Shifted SRT/VTT appears here…"></textarea>
+      <div class="saved" id="doneBanner" hidden></div>
+      <div class="saved bad" id="errBanner" hidden></div>
+      <div class="warnbox" id="warnBox" hidden>
+        <b>⚠ Warnings</b>
+        <div id="clampBox" hidden></div>
+        <ul id="warnList"></ul>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stIn">0</b><span>cues in</span></div>
+        <div class="stat"><b id="stShifted">0</b><span>cues shifted</span></div>
+        <div class="stat"><b id="stWarn">0</b><span>warnings</span></div>
+        <div class="stat"><b id="stFmt">—</b><span>format detected</span></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-green" id="btnCopy">📋 Copy result</button>
+        <button class="btn-ghost" id="btnDownload">⬇ Download shifted file</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card faq">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>What does a subtitle time shifter actually do?</summary>
+      <p>It adds the same offset to every start and end timestamp in your file, so each cue moves as a whole unit: durations stay identical and the gaps between cues never change. That is exactly what you need when a recording started late, when audio and subtitles were captured on different clocks, or when a broadcast shifted a few seconds off sync. Both shift directions are supported — forward (+) pushes cues later, backward (−) pulls them earlier.</p>
+    </details>
+    <details>
+      <summary>My subtitles are ahead of / behind the audio — which way do I shift?</summary>
+      <p>If the text appears <b>before</b> the dialogue is heard, the subtitles are too early: shift <b>forward</b> by the delay (e.g. +2.5s). If the text appears <b>after</b> you hear it, the subtitles are late: shift <b>backward</b> by the same amount. Measure the gap once (note a line where audio and text clearly disagree), then enter it as hours/minutes/seconds — decimals like 2.5 are fine in the seconds field.</p>
+    </details>
+    <details>
+      <summary>What happens to timestamps that would go below zero?</summary>
+      <p>By default the “Clamp at zero” option keeps everything valid: any timestamp that would shift before 00:00:00,000 is clamped to 00:00:00,000, and the tool tells you how many cues were clamped (with a collapsible list of the cue numbers). If you turn clamping off, cues that would go negative are left unshifted and listed as warnings instead — the tool never writes broken negative timecodes and never silently eats content.</p>
+    </details>
+    <details>
+      <summary>Does it keep my file’s exact format — SRT stays SRT, VTT stays VTT?</summary>
+      <p>Yes. SRT in → SRT out with comma milliseconds, cue numbers and blank-line separators preserved. WebVTT in → WebVTT out with dot milliseconds, the WEBVTT header and its metadata, NOTE/STYLE/REGION blocks passed through untouched, cue settings like <code>align:start position:10%</code> kept on the timing line, and optional cue IDs preserved (you can opt to strip them). Short <code>MM:SS.mmm</code> timecodes keep their shape too.</p>
+    </details>
+    <details>
+      <summary>Is it safe? Does my subtitle file get uploaded anywhere?</summary>
+      <p>No — nothing is uploaded, ever. The entire tool is a single HTML page with inline JavaScript and zero external resources; parsing and shifting happen in your browser’s memory. Files you open are read locally with the FileReader API. You can audit it yourself: view the page source, or open your browser’s network tab and watch it stay empty while you shift.</p>
+    </details>
+    <details>
+      <summary>Does it work offline?</summary>
+      <p>Yes, after the initial page load. There are no external scripts, fonts or stylesheets, so the shifter keeps working with no internet connection — you can even save the HTML file and open it from your disk via file://. There is no queue, no file-size limit and no waiting.</p>
+    </details>
+  </div>
+
+  <footer>
+    <a href="../">Transcript Cleaner</a> ·
+    <a href="../dedupe-subtitles/">Subtitle dedupe tool</a> ·
+    <a href="../vtt-to-srt/">VTT to SRT converter</a> ·
+    <a href="../blog/">Blog</a><br>
+    Free forever · No signup · No tracking · No data leaves your device
+  </footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const input = $('input'), output = $('output');
+  let currentFileName = '';   // base name (no extension) of the loaded file
+  let lastFmt = 'srt';        // last detected format, for the download extension
+  let sampleIdx = 0;          // sample cycling: 0 → SRT, 1 → VTT
+
+  // ---------- timecodes ----------
+  // Accepted forms: [HH:]MM:SS with optional .mmm / ,mmm milliseconds.
+  // We remember the separator and the hours-style so output matches the input.
+  const TS_RE = /^(?:(\d{1,3}):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?$/;
+  function parseTs(tok){
+    const m = tok.match(TS_RE);
+    if(!m) return null;
+    const sep = tok.indexOf('.') !== -1 ? '.' : (tok.indexOf(',') !== -1 ? ',' : null);
+    const ms = +((m[4] || '0').padEnd(3, '0'));
+    return {
+      ms: ((+(m[1] || 0) * 60 + +m[2]) * 60 + +m[3]) * 1000 + ms,
+      sep: sep,
+      hours: !!m[1]
+    };
+  }
+  // style 'hms' → always HH:MM:SS; style 'ms' → MM:SS while under an hour,
+  // promoted to HH:MM:SS when the shift pushes it past one hour.
+  function fmtTs(ms, style, sep){
+    if(ms < 0) ms = 0;
+    const p = (v, w) => String(v).padStart(w, '0');
+    let out;
+    if(style === 'hms' || ms >= 3600000){
+      out = p(Math.floor(ms / 3600000), 2) + ':' +
+            p(Math.floor(ms / 60000) % 60, 2) + ':' +
+            p(Math.floor(ms / 1000) % 60, 2);
+    } else {
+      out = p(Math.floor(ms / 60000), 2) + ':' +
+            p(Math.floor(ms / 1000) % 60, 2);
+    }
+    return out + (sep || ',') + p(ms % 1000, 3);
+  }
+  function fmtDelta(ms){
+    const h = Math.floor(ms / 3600000);
+    const m = Math.floor(ms / 60000) % 60;
+    const s = (ms % 60000) / 1000;
+    const parts = [];
+    if(h) parts.push(h + 'h');
+    if(m) parts.push(m + 'm');
+    if(s || (!h && !m)) parts.push((Math.round(s * 10) / 10) + 's');
+    return parts.join(' ');
+  }
+
+  // Timing line: "start --> end", optionally followed by VTT cue settings
+  // (align:, position:, line:, size: …) which are preserved verbatim.
+  function matchTiming(line){
+    const idx = line.indexOf('-->');
+    if(idx === -1) return null;
+    const left = line.slice(0, idx).trim();
+    const rTrim = line.slice(idx + 3).trim();
+    if(!left || !rTrim) return null;
+    const start = parseTs(left);
+    if(!start) return null;
+    const sp = rTrim.search(/\s/);
+    const endTok = sp === -1 ? rTrim : rTrim.slice(0, sp);
+    const settings = sp === -1 ? '' : rTrim.slice(sp).trim();
+    const end = parseTs(endTok);
+    if(!end) return null;
+    return { start: start, end: end, settings: settings };
+  }
+
+  // ---------- format detection ----------
+  // WEBVTT header → vtt; otherwise any comma-millisecond timing line → srt;
+  // else any dot-millisecond timing line → vtt; else unknown.
+  function detectFormat(lines){
+    for(let i = 0; i < lines.length; i++){
+      if(/^\s*WEBVTT/i.test(lines[i])) return 'vtt';
+    }
+    let comma = false, dot = false;
+    for(let i = 0; i < lines.length; i++){
+      if(lines[i].indexOf('-->') === -1) continue;
+      const tm = matchTiming(lines[i]);
+      if(!tm) continue;
+      if(tm.start.sep === ',') comma = true;
+      else if(tm.start.sep === '.') dot = true;
+    }
+    if(comma) return 'srt';
+    if(dot) return 'vtt';
+    return 'unknown';
+  }
+
+  // ---------- classify every line ----------
+  // kinds[i]: 'timing' (shift it) | 'skip' (header/NOTE/STYLE/REGION — pass
+  // through, never treat as a cue ID) | 'other' (content — pass through).
+  function classify(lines){
+    const kinds = new Array(lines.length);
+    let seenWebvtt = false, inHeader = false;
+    let inNote = false, inStyle = false;
+    for(let i = 0; i < lines.length; i++){
+      const line = lines[i], t = line.trim();
+      const atBlockStart = i === 0 || lines[i - 1].trim() === '';
+      if(inHeader){
+        if(t === ''){ inHeader = false; kinds[i] = 'skip'; continue; }
+        if(matchTiming(line)){ inHeader = false; }          // no blank line before first cue — fall through
+        else { kinds[i] = 'skip'; continue; }               // header metadata (Kind:, Language: …)
+      }
+      if(!seenWebvtt && atBlockStart && /^\s*WEBVTT/i.test(line)){
+        seenWebvtt = true; inHeader = true; kinds[i] = 'skip'; continue;
+      }
+      if(inNote){ kinds[i] = 'skip'; if(t === '') inNote = false; continue; }
+      if(inStyle){ kinds[i] = 'skip'; if(line.indexOf('}') !== -1) inStyle = false; continue; }
+      if(atBlockStart && /^\s*(NOTE|REGION)\b/i.test(line)){ inNote = true; kinds[i] = 'skip'; continue; }
+      if(atBlockStart && /^\s*STYLE\b/i.test(line)){ inStyle = true; kinds[i] = 'skip'; continue; }
+      if(t && matchTiming(line)){ kinds[i] = 'timing'; continue; }
+      kinds[i] = 'other';
+    }
+    return kinds;
+  }
+
+  // A VTT cue identifier is a non-empty line sitting directly on top of a
+  // timing line. Lines containing '-->' are never IDs (they are either real
+  // timing lines or broken ones we must keep).
+  function isIdCandidate(kinds, lines, i){
+    if(kinds[i] !== 'other') return false;
+    if(!lines[i].trim()) return false;
+    if(lines[i].indexOf('-->') !== -1) return false;
+    return i + 1 < lines.length && kinds[i + 1] === 'timing';
+  }
+
+  function escapeHtml(s){
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // ---------- samples (cycling: SRT → VTT → SRT …) ----------
+  const SAMPLE_SRT =
+`1
+00:00:01,000 --> 00:00:04,000
+Welcome to the SRT demo — press Shift to move every
+timestamp by the offset you choose.
+
+2
+00:00:05,000 --> 00:00:08,500
+Cue numbers, blank lines and text all stay intact.
+
+3
+00:00:10,000 --> 00:00:13,250
+Hours, minutes and seconds all roll over correctly.
+
+4
+00:59:58,000 --> 01:00:01,000
+This cue sits right on the hour boundary.
+
+5
+01:00:02,000 --> 01:00:05,000
+Shift forward by five seconds and watch cue four roll over.
+
+6
+01:30:00,000 --> 01:30:03,000
+Last cue — a backward shift works just as well.`;
+
+  const SAMPLE_VTT =
+`WEBVTT
+Kind: captions
+Language: en
+
+NOTE Sample WebVTT for the time shifter.
+NOTE blocks are passed through untouched.
+
+intro
+00:00:01.000 --> 00:00:04.000
+<v Alex>Hey everyone — this file gets shifted too.
+
+00:00:04.500 --> 00:00:07.250 align:start position:50%
+Cue settings after the arrow are preserved as-is.
+
+c2
+00:59:58.000 --> 01:00:01.000
+This cue rolls over the hour when you add five seconds.
+
+short
+01:05.000 --> 01:07.500
+Short MM:SS timecodes keep their shape after shifting.
+
+outro
+01:00:02.000 --> 01:00:05.000
+Done — copy or download your shifted WebVTT.`;
+
+  // ---------- main shift ----------
+  function numOrWarn(el, warnings, label){
+    const v = parseFloat(el.value);
+    if(!isFinite(v) || v < 0){
+      warnings.push('Invalid ' + label + ' value — treated as 0');
+      return 0;
+    }
+    return v;
+  }
+
+  function shift(){
+    $('errBanner').hidden = true;
+    $('doneBanner').hidden = true;
+    $('warnBox').hidden = true;
+    $('clampBox').hidden = true;
+    $('clampBox').innerHTML = '';
+    $('warnList').innerHTML = '';
+
+    const raw = input.value;
+    if(!raw.trim()){
+      toast('Paste some subtitles or open a file first');
+      input.focus();
+      return;
+    }
+
+    const text = raw.replace(/^\uFEFF/, '');
+    const lines = text.split(/\r?\n/);
+    const kinds = classify(lines);
+    const fmt = detectFormat(lines);
+    lastFmt = fmt;
+
+    const warnings = [];    // one entry per warning item
+    const clampCues = [];   // cue numbers that got clamped at zero
+    let shifted = 0;
+
+    // Lines that contain '-->' but fail to parse are left untouched + warned.
+    for(let i = 0; i < lines.length; i++){
+      if(lines[i].indexOf('-->') !== -1 && kinds[i] === 'other'){
+        warnings.push('Line ' + (i + 1) + ': “' + lines[i].trim().slice(0, 60) + '” is not a valid timing line — left untouched');
+      }
+    }
+
+    // ---- compute the shift amount ----
+    let delta = 0, deltaDesc = '';
+    if($('modeReset').checked){
+      const targetTok = $('targetTime').value.trim();
+      const target = parseTs(targetTok);
+      if(!target){
+        $('errBanner').hidden = false;
+        $('errBanner').textContent = 'Couldn’t read the target time “' + targetTok + '” — use HH:MM:SS,mmm like 00:00:00,000 (or MM:SS.mmm).';
+        return;
+      }
+      let firstIdx = -1;
+      for(let i = 0; i < lines.length; i++){ if(kinds[i] === 'timing'){ firstIdx = i; break; } }
+      if(firstIdx === -1){
+        warnings.push('No cue timing lines found — nothing to reset.');
+      } else {
+        const first = matchTiming(lines[firstIdx]);
+        delta = target.ms - first.start.ms;
+        deltaDesc = 'first cue snapped to ' + targetTok;
+      }
+    } else {
+      const h = numOrWarn($('inHours'), warnings, 'hours');
+      const m = numOrWarn($('inMins'), warnings, 'minutes');
+      const s = numOrWarn($('inSecs'), warnings, 'seconds');
+      const sign = $('signBack').checked ? -1 : 1;
+      delta = sign * Math.round(h * 3600000 + m * 60000 + s * 1000);
+      deltaDesc = (sign < 0 ? '-' : '+') + fmtDelta(Math.abs(delta));
+    }
+
+    if(Math.abs(delta) > 86400000){
+      warnings.push('Shift is larger than 24 hours (' + fmtDelta(Math.abs(delta)) + ') — double-check the offset.');
+    }
+
+    // ---- rebuild the file line by line ----
+    const stripIds = fmt === 'vtt' && !$('optKeepIds').checked;
+    const defSep = fmt === 'vtt' ? '.' : ',';
+    const outLines = [];
+    let cueNo = 0;
+    for(let i = 0; i < lines.length; i++){
+      const line = lines[i];
+      if(kinds[i] === 'timing'){
+        cueNo++;
+        const tm = matchTiming(line);
+        let ns = tm.start.ms + delta, ne = tm.end.ms + delta;
+        let clamped = false, negOff = false;
+        if(ns < 0 || ne < 0){
+          if($('optClamp').checked){
+            if(ns < 0){ ns = 0; clamped = true; }
+            if(ne < 0){ ne = 0; clamped = true; }
+          } else {
+            negOff = true;
+            warnings.push('Cue ' + cueNo + ' would go negative — left unshifted (turn “Clamp at zero” on to clamp it instead)');
+          }
+        }
+        if(clamped) clampCues.push(cueNo);
+        if(negOff){ outLines.push(line); continue; }
+        outLines.push(
+          fmtTs(ns, tm.start.hours ? 'hms' : 'ms', tm.start.sep || defSep) + ' --> ' +
+          fmtTs(ne, tm.end.hours ? 'hms' : 'ms', tm.end.sep || defSep) +
+          (tm.settings ? ' ' + tm.settings : '')
+        );
+        shifted++;
+        continue;
+      }
+      if(stripIds && isIdCandidate(kinds, lines, i)) continue;  // drop the VTT cue ID line
+      outLines.push(line);
+    }
+
+    if(cueNo === 0) warnings.push('No cue timing lines found — nothing to shift');
+    output.value = cueNo === 0 ? '' : outLines.join('\n');
+
+    // ---- stats & banners ----
+    $('stIn').textContent = cueNo.toLocaleString();
+    $('stShifted').textContent = shifted.toLocaleString();
+    $('stWarn').textContent = (warnings.length + clampCues.length).toLocaleString();
+    $('stFmt').textContent = fmt === 'srt' ? 'SRT' : fmt === 'vtt' ? 'WebVTT' : 'Unknown';
+
+    const done = $('doneBanner');
+    done.hidden = false;
+    let msg = '✓ Shifted ' + shifted + ' of ' + cueNo + ' cue' + (cueNo === 1 ? '' : 's') + ' — ' + deltaDesc + '.';
+    if(fmt === 'srt') msg += ' SRT in, SRT out (comma milliseconds kept).';
+    else if(fmt === 'vtt') msg += ' WebVTT in, WebVTT out (dot milliseconds' + (stripIds ? ', cue IDs removed' : ', cue IDs kept') + ').';
+    else msg += ' Format not recognised — timestamps were shifted in place.';
+    if(clampCues.length) msg += ' ' + clampCues.length + ' cue' + (clampCues.length === 1 ? '' : 's') + ' clamped at zero.';
+    done.textContent = msg;
+
+    const hasWarn = warnings.length > 0 || clampCues.length > 0;
+    $('warnBox').hidden = !hasWarn;
+    if(hasWarn){
+      if(clampCues.length){
+        const shown = clampCues.slice(0, 20).join(', ');
+        const more = clampCues.length > 20 ? ' …and ' + (clampCues.length - 20) + ' more' : '';
+        $('clampBox').hidden = false;
+        $('clampBox').innerHTML = '<details><summary>⚠ ' + clampCues.length + ' cue' + (clampCues.length === 1 ? '' : 's') +
+          ' clamped at 00:00:00,000</summary><div>Clamped cue numbers: ' + shown + more + '</div></details>';
+      }
+      let html = warnings.slice(0, 20).map(w => '<li>' + escapeHtml(w) + '</li>').join('');
+      if(warnings.length > 20) html += '<li>…and ' + (warnings.length - 20) + ' more</li>';
+      $('warnList').innerHTML = html;
+    }
+
+    toast('Shifted ' + shifted + ' cue' + (shifted === 1 ? '' : 's') + (warnings.length + clampCues.length ? ' — see warnings' : ''));
+  }
+
+  // ---------- UI ----------
+  let toastTimer = null;
+  function toast(msg){
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function syncMode(){
+    const reset = $('modeReset').checked;
+    $('offsetField').disabled = reset;
+    $('resetField').disabled = !reset;
+    $('offsetField').classList.toggle('dim', reset);
+    $('resetField').classList.toggle('dim', !reset);
+  }
+  $('modeOffset').addEventListener('change', syncMode);
+  $('modeReset').addEventListener('change', syncMode);
+  syncMode();
+
+  $('btnShift').addEventListener('click', shift);
+  input.addEventListener('keydown', e => { if((e.ctrlKey || e.metaKey) && e.key === 'Enter') shift(); });
+
+  $('btnSample').addEventListener('click', () => {
+    if(sampleIdx % 2 === 0){
+      input.value = SAMPLE_SRT;
+      currentFileName = 'sample-srt';
+      $('fileName').textContent = '';
+      toast('Sample 1/2 loaded: SRT with an hour rollover — hit “Shift”');
+    } else {
+      input.value = SAMPLE_VTT;
+      currentFileName = 'sample-vtt';
+      $('fileName').textContent = '';
+      toast('Sample 2/2 loaded: WebVTT with NOTE block & cue IDs — hit “Shift”');
+    }
+    sampleIdx++;
+  });
+
+  // ---------- open local file (read locally, never uploaded) ----------
+  function loadFile(f){
+    const reader = new FileReader();
+    reader.onload = () => {
+      input.value = String(reader.result || '');
+      currentFileName = f.name.replace(/\.[^.]+$/, '');
+      $('fileName').textContent = 'Loaded: ' + f.name;
+      toast('Loaded ' + f.name + ' — hit “Shift”');
+    };
+    reader.onerror = () => toast('Could not read that file');
+    reader.readAsText(f);
+  }
+  $('btnOpen').addEventListener('click', () => $('filePick').click());
+  $('filePick').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if(f) loadFile(f);
+    e.target.value = '';
+  });
+
+  // ---------- drag & drop ----------
+  ['dragenter', 'dragover'].forEach(ev => {
+    input.addEventListener(ev, e => { e.preventDefault(); input.classList.add('dragover'); });
+  });
+  ['dragleave', 'dragend'].forEach(ev => {
+    input.addEventListener(ev, () => input.classList.remove('dragover'));
+  });
+  input.addEventListener('drop', e => {
+    e.preventDefault();
+    input.classList.remove('dragover');
+    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(!file) return;
+    if(!/\.(srt|vtt|txt)$/i.test(file.name)) toast('“' + file.name + '” is not a .srt/.vtt/.txt file — trying it anyway');
+    loadFile(file);
+  });
+
+  // ---------- clear ----------
+  $('btnClear').addEventListener('click', () => {
+    input.value = '';
+    output.value = '';
+    ['stIn', 'stShifted', 'stWarn'].forEach(id => $(id).textContent = '0');
+    $('stFmt').textContent = '—';
+    $('doneBanner').hidden = true;
+    $('errBanner').hidden = true;
+    $('warnBox').hidden = true;
+    $('clampBox').hidden = true;
+    $('fileName').textContent = '';
+    currentFileName = '';
+    input.focus();
+  });
+
+  // ---------- copy & download ----------
+  $('btnCopy').addEventListener('click', () => {
+    if(!output.value){ toast('Nothing to copy yet'); return; }
+    navigator.clipboard.writeText(output.value).then(() => toast('Copied!')).catch(() => {
+      output.select();
+      document.execCommand('copy');
+      toast('Copied!');
+    });
+  });
+
+  $('btnDownload').addEventListener('click', () => {
+    if(!output.value){ toast('Nothing to download yet — shift first'); return; }
+    const ext = lastFmt === 'vtt' ? '.vtt' : '.srt';
+    const base = (currentFileName || 'subtitles').replace(/[\\/:*?"<>|]/g, '_');
+    const name = base + '-shifted' + ext;
+    const blob = new Blob([output.value], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Downloaded ' + name);
+  });
+})();
+</script>
+</body>
+</html>
