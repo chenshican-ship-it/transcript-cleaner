@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Fix Subtitles That Are Out of Sync (Free, In-Browser) — Transcript Cleaner Blog</title>
+<meta name="description" content="Subtitles running early or late? Measure the offset, then shift every timestamp at once — free, in your browser, nothing uploaded. Works with SRT and VTT.">
+<style>
+  :root{--bg:#0f1117;--panel:#171a23;--border:#2a2f3f;--text:#e8eaf0;--muted:#9aa1b5;--accent:#5b8cff;--accent2:#7c5bff;--code:#12141c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .back{display:inline-block;margin-bottom:22px;font-size:.9rem}
+  h1{font-size:1.8rem;line-height:1.3;margin-bottom:10px}
+  h2{font-size:1.25rem;margin:34px 0 12px;padding-top:6px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 24px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--panel)}
+  code{background:var(--code);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.88em}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;margin:14px 0 20px}
+  pre code{background:none;border:none;padding:0}
+  .meta{color:var(--muted);font-size:.85rem;margin-bottom:26px}
+  .cta{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Blog</a> &nbsp;·&nbsp; <a class="back" href="../">Transcript Cleaner app →</a>
+  <h1>How to Fix Subtitles That Are Out of Sync (Free, In-Browser)</h1>
+  <p class="meta">Subtitles out of sync seems to have a hundred causes and two answers: either the timing is off by a constant amount (easy — fix it in seconds), or the error grows the longer you watch (harder, and no one-click fix is honest about it). This article shows you how to tell the two apart, measure your actual offset, and shift subtitle timing with the smallest tool that works — free, in your browser.</p>
+
+  <h2>Why subtitles go out of sync: the real causes</h2>
+  <p>Four common culprits:</p>
+  <ul>
+    <li><strong>Frame-rate mismatch.</strong> The classic cause, and the source of the "subtitles drift further behind the longer the video plays" symptom. A file timed for 25 fps played against 23.976 fps (or 29.97) stretches or compresses the timeline by roughly 4% — a few seconds of drift per minute. Neither file is "wrong"; they just disagree about how long a second is.</li>
+    <li><strong>A different cut or release.</strong> You grabbed subtitles for the theatrical cut and you're watching the director's cut. The whole file sits off by a constant amount — or, if scenes were re-timed internally, by different amounts at different points.</li>
+    <li><strong>Audio drift on long files.</strong> On long recordings — screen captures, conference recordings — the audio and video clocks can slowly diverge. Subtitles matched at minute two and don't at minute fifty.</li>
+    <li><strong>A constant offset from the start.</strong> Someone exported with a built-in offset, converted carelessly from another format, or the file simply began 30 seconds after the audio. The easiest case: one shift fixes the entire file.</li>
+  </ul>
+
+  <h2>First: measure the offset</h2>
+  <p>The subtitle sync fix starts with measurement, not guessing. Find one moment where you <em>know</em> the right timing — a line of dialogue that clearly matches the audio at, say, <strong>1:23.5</strong> in the video, while the subtitle shows it at <strong>1:21.0</strong>. The subtitle is 2.5 seconds early, so your offset is <strong>+2.5s</strong> (positive = push later; negative = pull earlier).</p>
+  <p>Then check a second moment near the <em>end</em> of the file. Same delta at both points? You have a <strong>constant offset</strong>, and one shift fixes everything. Different deltas — perfect at 5 minutes, a second off at 40 — mean <strong>drift</strong>, almost always frame-rate mismatch or a re-cut. Be honest here: shifting helps at one point but not the whole file, and true frame-rate conversion needs per-cue re-timing or re-encoding, which a simple shifter cannot fully fix.</p>
+
+  <h2>Method 1: One-click with the Subtitle Time Shifter</h2>
+  <p>For the constant-offset case — which is the common one — the <a href="https://chenshican-ship-it.github.io/transcript-cleaner/time-shift/">Subtitle Time Shifter</a> does the whole job in one pass:</p>
+  <ol>
+    <li>Open your <code>.srt</code> or <code>.vtt</code> file (or paste its contents).</li>
+    <li>Enter the offset you measured — <code>+2.5s</code>, <code>-30s</code>, anything — or choose "reset first cue" and type the time that cue should actually start at.</li>
+    <li>Copy or download the shifted file.</li>
+  </ol>
+  <p>It rewrites every timestamp and preserves the format: an SRT stays an SRT with comma-milliseconds, and a VTT stays a VTT with dot-milliseconds plus its <code>WEBVTT</code> header, <code>NOTE</code> blocks, and cue IDs intact. Negative results are clamped at zero, so the first cue never ends up with an impossible <code>-00:03:12</code> timestamp.</p>
+  <div class="cta">
+    <strong>🔒 Your subtitle file is never uploaded.</strong> The tool runs 100% client-side — parsing and shifting happen in your browser, and nothing leaves your machine. That matters: subtitle files for unreleased films, internal training videos, or client deliverables are exactly the content you shouldn't paste into an unknown "free subtitle tool" that might log your text server-side. Verify with your DevTools Network tab: load the file and watch — zero uploads.
+  </div>
+
+  <h2>Method 2: Manual and script approaches</h2>
+  <p>If you'd rather do the offset math yourself:</p>
+  <ul>
+    <li><strong>Player hotkeys for viewing only.</strong> VLC lets you nudge subtitle timing live (Tools → Effects → Synchronization). Fine for watching one video; it doesn't fix the file.</li>
+    <li><strong>A short script.</strong> Shifting SRT timestamps is a regex away. Here's a minimal Python version that adds 2.5 seconds to every timestamp and clamps at zero:</li>
+  </ul>
+<pre><code>import re
+
+def shift_ms(ms, delta):
+    ms = max(0, ms + delta)
+    h, rem = divmod(ms, 3_600_000)
+    m, rem = divmod(rem, 60_000)
+    s, milli = divmod(rem, 1_000)
+    return f"{h:02}:{m:02}:{s:02},{milli:03}"
+
+def shift_ts(line, delta_ms):
+    def repl(m):
+        h, mi, s, ms = (int(x) for x in m.groups())
+        return shift_ms(((h * 3600 + mi * 60 + s) * 1000 + ms), delta_ms)
+    return re.sub(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})", repl, line)
+
+delta = 2_500  # +2.5 seconds
+text = open("subs.srt", encoding="utf-8").read()
+print("\n".join(shift_ts(line, delta) for line in text.splitlines()))
+</code></pre>
+  <p><strong>Honest caveats:</strong> the snippet is SRT-only — VTT uses dot-milliseconds, a <code>WEBVTT</code> header, and cue IDs, so the pattern needs adjusting. It won't fix cue overlap the shift creates, and hand-editing hundreds of cues invites a typo that silently breaks parsing. If you need this more than once, the browser tool does the same math, format-aware, in one pass.</p>
+
+  <h2>When shifting isn't enough</h2>
+  <p>If your subtitles are ahead <em>and</em> behind at different points, no constant shift will save you — that's progressive desync:</p>
+  <ul>
+    <li><strong>Frame-rate mismatch:</strong> rescale all timestamps by the ratio (e.g. × 25/23.976) rather than adding a constant. Editors like Subtitle Edit can do this; so can an ffmpeg rescale. An offset-only shifter cannot.</li>
+    <li><strong>Internal re-cuts:</strong> if scene lengths changed, even proportional scaling won't be right everywhere — re-time cues around the changed scenes, or re-encode the video to match the subtitle timing.</li>
+    <li><strong>Audio drift:</strong> the honest fix is on the audio side (re-sync or re-record), because subtitle timing can't track a clock that wanders.</li>
+  </ul>
+  <p>The good news: the constant offset is the common case, and it's fully fixable in seconds.</p>
+
+  <h2>Constant offset vs. drifting desync</h2>
+  <table>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+    <tr><td>Consistently early or late by the same amount, start to finish</td><td>Constant offset from a different export, cut, or converter</td><td>One shift — fixes the whole file</td></tr>
+    <tr><td>Perfect for a few minutes, then steadily worse</td><td>Frame-rate mismatch (23.976 vs 25 vs 29.97 fps)</td><td>Rescale timestamps proportionally or re-encode — a constant shift only fixes one point</td></tr>
+    <tr><td>Fine early, off in the middle, fine again</td><td>Re-cut with internal scene-length changes</td><td>Per-cue re-timing around the changed scenes</td></tr>
+    <tr><td>Fine at first, audio slowly slides away over an hour</td><td>Audio clock drift on a long capture</td><td>Fix on the audio side; subtitle timing can't follow a wandering clock</td></tr>
+  </table>
+
+  <h2>FAQ</h2>
+  <p><strong>Why do my subtitles get more out of sync the longer I watch?</strong><br>
+  Almost certainly a frame-rate mismatch. If the subtitles assume 25 fps but the video plays at 23.976 fps (or vice versa), the error compounds at roughly 4% — a couple of seconds per minute. A constant shift fixes one moment and re-breaks the rest; the real fix is rescaling timestamps by the frame-rate ratio, or re-encoding at the subtitle file's frame rate.</p>
+  <p><strong>Can I shift subtitles by a fixed amount for free?</strong><br>
+  Yes. The <a href="https://chenshican-ship-it.github.io/transcript-cleaner/time-shift/">Subtitle Time Shifter</a> adds or subtracts any offset (like +2.5s or −30s) to every timestamp in an SRT or VTT file, or resets the first cue to a target time. No signup, no install, and the file never leaves your browser.</p>
+  <p><strong>Will shifting break my subtitle file format?</strong><br>
+  No. The tool preserves the input format: SRT stays SRT with comma-milliseconds; VTT stays VTT with dot-milliseconds plus the <code>WEBVTT</code> header, <code>NOTE</code> blocks, and cue IDs. Negative timestamps are clamped at zero.</p>
+  <p><strong>My subtitles are ahead AND behind at different points — can I fix that?</strong><br>
+  That's drifting desync, not a constant offset, so a single shift won't fix it. You need proportional re-scaling (frame-rate mismatch) or per-cue re-timing (re-cuts). If the error only appears on one long file, suspect audio drift and fix the sync at the source.</p>
+
+<footer>
+  <em>Want the one-click version?</em> <a href="https://chenshican-ship-it.github.io/transcript-cleaner/time-shift/">Subtitle Time Shifter</a> adjusts subtitle timing for any SRT or VTT file — free, 100% in your browser, with nothing uploaded.
+  <p style="margin-top:12px"><strong>Related reading:</strong> <a href="remove-filler-words.html">Remove filler words from any transcript</a> &middot; <a href="youtube-transcript-to-text.html">Turn a YouTube transcript into clean text</a> &middot; <a href="srt-to-text.html">Convert SRT subtitle files to clean text</a> &middot; <a href="duplicate-subtitle-lines.html">Remove duplicate lines from subtitles</a> &middot; <a href="whisper-transcript-cleanup.html">Clean up a Whisper transcript</a></p>
+</footer>
+</div>
+</body>
+</html>
