@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Turn a Transcript into a Blog Post, Show Notes, or Social Posts — Transcript Cleaner Blog</title>
+<meta name="description" content="One recording can become a blog post, show notes, and social posts. A practical, honest guide to repurposing transcripts — clean first, then repurpose.">
+<style>
+  :root{--bg:#0f1117;--panel:#171a23;--border:#2a2f3f;--text:#e8eaf0;--muted:#9aa1b5;--accent:#5b8cff;--accent2:#7c5bff;--code:#12141c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .back{display:inline-block;margin-bottom:22px;font-size:.9rem}
+  h1{font-size:1.8rem;line-height:1.3;margin-bottom:10px}
+  h2{font-size:1.25rem;margin:34px 0 12px;padding-top:6px}
+  p{margin-bottom:14px}
+  ul,ol{margin:0 0 14px 24px}
+  li{margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;margin:14px 0 20px;font-size:.92rem}
+  th,td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+  th{background:var(--panel)}
+  code{background:var(--code);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.88em}
+  pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px;overflow-x:auto;margin:14px 0 20px}
+  pre code{background:none;border:none;padding:0}
+  .meta{color:var(--muted);font-size:.85rem;margin-bottom:26px}
+  .cta{background:var(--panel);border:1px solid var(--accent);border-radius:12px;padding:18px 20px;margin:26px 0}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← Blog</a> &nbsp;·&nbsp; <a class="back" href="../">Transcript Cleaner app →</a>
+  <h1>How to Turn a Transcript into a Blog Post, Show Notes, or Social Posts</h1>
+  <p class="meta">Every video you publish, every podcast episode, every recorded meeting is a transcript waiting to happen — and most of that material gets used once, then forgotten. The appeal of repurposing is real: you already said the content out loud. The thinking is done; what's left is reshaping it for different formats.</p>
+  <p>But let's start with the caveat most "transcript to content" articles skip: <strong>a raw transcript is not content</strong>. It's a record of speech — timestamps (if you exported SRT or VTT), filler words ("um," "you know"), duplicate lines from silence gaps, broken sentences, and the conversational tangle that only makes sense with audio context. Repurpose a raw transcript directly and you get something nobody wants to read.</p>
+  <p>So the workflow has a strict order: <strong>clean the transcript first, then repurpose it into each format.</strong> One recording → many pieces of content, but only after one honest cleanup pass.</p>
+
+  <h2>Step 0: Clean the transcript before you repurpose anything</h2>
+  <p>This step determines the quality of everything downstream. A transcript from a video, podcast app, or Whisper will typically contain:</p>
+  <ul>
+    <li><strong>Timestamps and cue scaffolding</strong> — time-arrow lines and cue numbers if you exported SRT or VTT.</li>
+    <li><strong>Duplicate lines</strong> — silence gaps near chunk boundaries make transcription tools re-emit phrases.</li>
+    <li><strong>Filler words</strong> — every "um," "uh," and "you know" the speaker actually said.</li>
+    <li><strong>Speech artifacts</strong> — false starts, mid-sentence corrections, tangents that made sense while talking.</li>
+  </ul>
+  <p><a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> handles the mechanical junk in one pass: paste or open your <code>.txt</code>, <code>.srt</code>, or <code>.vtt</code> file (or raw pasted text), and it strips timestamps, deduplicates repeated lines, removes filler words, and merges the result into readable paragraphs. It's free, 100% client-side — nothing is uploaded, which matters if your recording is a client call, an unreleased interview, or an internal meeting — and it works for any source: YouTube, podcasts, Whisper, or meeting recordings.</p>
+  <p><strong>Honest caveat:</strong> the cleaner removes mechanical junk, not meaning. It can't tell that a sentence was a tangent, that a name was misheard, or that a hallucinated phrase ("Thank you for watching!") was never spoken. Budget a read-through — ten minutes for a typical episode — and fix names, facts, and structure before you repurpose. Treat cleaning as 90% of the preparation and your read as the final 10%; no tool does that last part for you.</p>
+  <div class="cta">
+    <strong>🔒 Your transcript never leaves your browser.</strong> If your recording is a client call, an unreleased interview, or an internal meeting, you shouldn't paste it into an unknown "free transcript tool" that might log your text server-side. Transcript Cleaner runs 100% client-side — nothing is uploaded, the processing happens in your browser, and it keeps working offline once the page is loaded. You can verify this yourself with the DevTools Network tab: paste a transcript and watch — zero requests leave your machine.
+    <br><br>→ <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Try it free — no signup</a>
+  </div>
+
+  <h2>Turn it into a blog post</h2>
+  <p>A blog post is the highest-effort, highest-value format. A cleaned transcript gives the raw material; the work is restructuring spoken language into written language.</p>
+  <ol>
+    <li><strong>Read the cleaned transcript once for the argument.</strong> What was this recording actually about? Write that in a sentence. If you can't, the recording wasn't ready to become a post — that's a real answer, not a failure.</li>
+    <li><strong>Extract the spine.</strong> Pull out the main points in order — they usually map to the natural sections of the talk. Mark the best examples, stories, and quotes; those become your section material.</li>
+    <li><strong>Rewrite, don't paste.</strong> Spoken sentences run long, lean on shared context, and repeat for emphasis. Convert each point: tighten the sentence, drop the conversational glue, and add the context a reader needs but a listener already had.</li>
+    <li><strong>Add structure.</strong> Headings every few hundred words, a short intro that states the payoff, and a closing that says what to do next. Quotes work well — they're authentic voice — but trim them and attribute them.</li>
+    <li><strong>Verify the facts.</strong> Transcripts record what was said, not what was true. Numbers and claims said loosely on a recording need checking before they become published prose.</li>
+  </ol>
+  <p>A 30-minute recording typically yields a 1,000–1,500 word post in one editing session — not by copy-paste, but because you never have to reconstruct the argument from memory.</p>
+
+  <h2>Turn it into show notes</h2>
+  <p>Show notes are the lowest-effort format, and a cleaned transcript does most of the work:</p>
+  <ul>
+    <li><strong>Summary:</strong> two or three sentences from the intro and conclusion of the cleaned transcript.</li>
+    <li><strong>Timestamped chapters:</strong> this is where the <em>original</em> timestamps earn their keep. Keep the timestamped version alongside the cleaned text and map each chapter to its start time. Chapters are the single most valuable show-note element for listeners.</li>
+    <li><strong>Key takeaways:</strong> three to five bullet points pulled from your blog-post spine above.</li>
+    <li><strong>Resources mentioned:</strong> names, tools, and links the speaker referenced — the transcript is your checklist, but verify each link before publishing.</li>
+    <li><strong>Guest or speaker info:</strong> name, role, and where to find them, taken from the intro.</li>
+  </ul>
+  <p>For meetings, the same pattern becomes meeting notes: decisions, action items with owners, and open questions — extracted from the cleaned transcript rather than reconstructed from memory a day later.</p>
+
+  <h2>Turn it into social posts (X and LinkedIn)</h2>
+  <p>Social posts are the fastest format, and the transcript is a quote machine. Each platform wants a different shape:</p>
+  <ul>
+    <li><strong>X (Twitter):</strong> pull 3–5 standalone points as a thread. Each tweet carries one idea, opens with the payoff, and links back to the full video or post. Quotes work verbatim — if the speaker phrased something well, that phrasing <em>is</em> the content.</li>
+    <li><strong>LinkedIn:</strong> one narrative post. Open with the most counterintuitive statement, tell the short story behind it in two or three paragraphs, and close with the takeaway. LinkedIn rewards specificity and a clear "so what."</li>
+    <li><strong>Quote cards:</strong> the cleanest quotes, attributed, as images — good for filling a posting calendar between bigger pieces.</li>
+  </ul>
+  <p>One rule across platforms: never post a raw transcript excerpt. Unedited speech reads as noise, and your audience will assume the same about the recording itself.</p>
+
+  <h2>One recording, many formats — the honest summary</h2>
+  <table>
+    <tr><th>Format</th><th>Effort</th><th>What the transcript gives you</th></tr>
+    <tr><td>Blog post</td><td>High</td><td>The argument, structure, examples, and quotes — rewritten for reading</td></tr>
+    <tr><td>Show notes</td><td>Low</td><td>Summary, chapters (with timestamps), takeaways, resources</td></tr>
+    <tr><td>Social posts</td><td>Low–Medium</td><td>Standalone points, quotes, and stories per platform</td></tr>
+    <tr><td>Meeting notes</td><td>Low</td><td>Decisions, action items, open questions</td></tr>
+  </table>
+  <p>The order that works: clean the transcript → read it once → extract the spine → write the blog post → derive show notes and social posts from the same spine. One recording becomes four artifacts instead of one video that gets watched once.</p>
+  <p>The honest limits: repurposing multiplies what you already said — it doesn't replace thinking of something new, and no format conversion fixes an empty argument. But if the recording has substance, this workflow makes sure it reaches people in the format they actually consume.</p>
+
+  <h2>FAQ</h2>
+  <p><strong>Can I turn a transcript into a blog post automatically?</strong><br>
+  Not well, and be skeptical of anything claiming to. The mechanical part — cleaning timestamps, duplicates, and filler words — automates fully. The writing part — restructuring spoken language into an argument — needs human judgment.</p>
+  <p><strong>What's the first step in repurposing a transcript?</strong><br>
+  Cleaning it. A raw transcript has timestamps, filler words, duplicate lines, and speech artifacts. Run it through <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> (free, in-browser, nothing uploaded), skim the result, fix names and facts, and only then start repurposing.</p>
+  <p><strong>Should I keep the timestamps when I repurpose?</strong><br>
+  Keep two copies. The clean text-only version is what you blog, quote, and post from. The timestamped version is what you build show-note chapters from. Cleaning an SRT or VTT preserves the timing information; the text version drops it.</p>
+  <p><strong>How many social posts can I get from one recording?</strong><br>
+  Realistically, a 20–30 minute recording yields one LinkedIn post, one X thread of 3–5 posts, and one or two quote cards — about a week of posting. More than that and you're stretching; the value is in the density of the original talk, not the count of reposts.</p>
+
+  <p style="margin-top:26px"><strong>Related reading:</strong> <a href="remove-filler-words.html">Remove filler words from any transcript</a> &middot; <a href="youtube-transcript-to-text.html">Turn a YouTube transcript into clean text</a> &middot; <a href="srt-to-text.html">Convert SRT subtitle files to clean text</a> &middot; <a href="duplicate-subtitle-lines.html">Remove duplicate lines from subtitle files</a> &middot; <a href="whisper-transcript-cleanup.html">Clean up a Whisper transcript</a> &middot; <a href="subtitle-out-of-sync.html">Fix subtitles that are out of sync</a></p>
+
+<footer>
+  <em>Want the first step done in one pass?</em> <a href="https://chenshican-ship-it.github.io/transcript-cleaner/">Transcript Cleaner</a> turns any transcript — <code>.txt</code>, <code>.srt</code>, <code>.vtt</code>, or pasted text — into clean paragraphs, free, 100% in your browser, with nothing uploaded.
+</footer>
+</div>
+</body>
+</html>
